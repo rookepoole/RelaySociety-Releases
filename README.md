@@ -4,20 +4,20 @@
 
 Relay Society is a local-first runtime and Control Room for creating exact task contracts, granting bounded authority, running durable work, retaining evidence, and closing successful tasks with signed receipts.
 
-[Download the latest beta](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.81) · [Exact setup guide](docs/GETTING_STARTED.md) · [Capabilities](docs/CAPABILITIES.md) · [Security](SECURITY.md) · [Report a problem](https://github.com/rookepoole/RelaySociety-Releases/issues/new/choose)
+[Download the latest beta](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.82) · [Exact setup guide](docs/GETTING_STARTED.md) · [Capabilities](docs/CAPABILITIES.md) · [Security](SECURITY.md) · [Report a problem](https://github.com/rookepoole/RelaySociety-Releases/issues/new/choose)
 
 > [!WARNING]
-> Relay Society v0.3.81 is an **unsigned beta**. Windows and Linux x64 packages are available; there is no accepted macOS build yet. Verify the complete SHA-256 digest before running a package. Checksums detect changed bytes, but they are not a substitute for code signing or independently attested provenance.
+> Relay Society v0.3.82 is an **unsigned beta**. Windows and Linux x64 packages are available; there is no accepted macOS build yet. Verify the complete SHA-256 digest before running a package. Checksums detect changed bytes, but they are not a substitute for code signing or independently attested provenance.
 
-## Download v0.3.81 beta
+## Download v0.3.82 beta
 
 | Platform | Package | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| Windows 10/11 x64 | [Portable ZIP](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.81/Relay-Society-v0.3.81-windows-x64.zip) | 11,408,399 bytes | `76ac7045c3af23fab0b15f497346ec9d797c19cb92cff181fb51d61f1b6a69ac` |
-| Linux x64, static musl | [tar.gz](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.81/Relay-Society-v0.3.81-linux-x64.tar.gz) | 11,662,490 bytes | `e8adf5fb6eb6a48f73d3010dd8650afbef16b1c4e846355e58bb9b17a1968ecb` |
+| Windows 10/11 x64 | [Portable ZIP](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.82/Relay-Society-v0.3.82-windows-x64.zip) | 11,407,908 bytes | `c43a6d07e341c2fbf1475960fc9bd6182b7f8242b9d7b0546f60e95c6be20336` |
+| Linux x64, static musl | [tar.gz](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.82/Relay-Society-v0.3.82-linux-x64.tar.gz) | 11,664,909 bytes | `116c144be145a7f782714743d3ad2d17fe4333ec1f1e9f3b28b336c7fc7a3ee8` |
 | macOS | Not available | — | Native qualification, signing, and notarization remain open |
 
-The [v0.3.81 release page](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.81) also contains `SHA256SUMS.txt`, release notes, and the immutable machine-readable update manifest. [`releases/current.json`](releases/current.json) is the repository's human- and machine-readable release catalog; it does not authorize automatic execution.
+The [v0.3.82 release page](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.82) also contains versioned checksums, release notes, and the immutable machine-readable update manifest. [`releases/current.json`](releases/current.json) is the repository's human- and machine-readable release catalog; it does not authorize automatic execution.
 
 ## Start in a few minutes
 
@@ -27,7 +27,7 @@ The [v0.3.81 release page](https://github.com/rookepoole/RelaySociety-Releases/r
 2. Verify it in PowerShell:
 
    ```powershell
-   Get-FileHash .\Relay-Society-v0.3.81-windows-x64.zip -Algorithm SHA256
+   Get-FileHash .\Relay-Society-v0.3.82-windows-x64.zip -Algorithm SHA256
    ```
 
 3. Require the complete digest to match the Windows value above.
@@ -42,9 +42,9 @@ Windows can show a protection warning because the beta is unsigned. Only continu
 The normal desktop path requires an unlocked freedesktop Secret Service in the same user session, normally GNOME Keyring.
 
 ```sh
-sha256sum Relay-Society-v0.3.81-linux-x64.tar.gz
-tar -xzf Relay-Society-v0.3.81-linux-x64.tar.gz
-cd Relay-Society-v0.3.81-linux-x64
+sha256sum Relay-Society-v0.3.82-linux-x64.tar.gz
+tar -xzf Relay-Society-v0.3.82-linux-x64.tar.gz
+cd Relay-Society-v0.3.82-linux-x64
 ./Install\ for\ Current\ User.sh
 relay-society-control-room
 ```
@@ -105,7 +105,7 @@ The application folder is replaceable; the data directory and credential-service
 
 ## Updates use verified staging and manual activation
 
-v0.3.81 can read the exact beta manifest and stage the native archive after explicit unsigned-beta confirmation. Run the packaged **Check for Relay Society Update** helper or `relay-society check-update`. Staging verifies repository, tag, filename, target, length, and SHA-256, then stores an archive and receipt in a new version directory. It never extracts, executes, activates, stops Relay, opens data, changes links, or deletes the rollback package.
+v0.3.82 can read the exact beta manifest and stage the native archive after explicit unsigned-beta confirmation. Run the packaged **Check for Relay Society Update** helper or `relay-society check-update`. Staging verifies repository, tag, filename, target, length, and SHA-256, then stores an archive and receipt in a new version directory. It never extracts, executes, activates, stops Relay, opens data, changes links, or deletes the rollback package.
 
 Before every activation:
 
@@ -117,7 +117,7 @@ Before every activation:
 6. Extract and activate it manually, run `relay-society doctor`, and verify an existing receipt.
 7. Keep the prior application folder and pre-upgrade backup until the new version is exercised.
 
-v0.3.81 is the first updater-capable package, so the first real older-packaged-updater-to-newer-release staging transaction requires a future immutable release. Metadata and packages are unsigned; automatic activation and data rollback are not implemented. See [Updates, rollback, and the release channel](docs/UPDATES.md) for the complete contract.
+The exact public v0.3.81 Windows and Linux packages have now completed the first real updater-to-later-release transaction by staging and verifying their native v0.3.82 GitHub Release archives. Metadata and packages are still unsigned; automatic activation and data rollback are not implemented. See [Updates, rollback, and the release channel](docs/UPDATES.md) for the complete contract.
 
 ## Honest beta boundaries
 

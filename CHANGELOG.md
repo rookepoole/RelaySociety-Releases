@@ -9,6 +9,17 @@ This file records public release-channel and documentation changes. Product chan
 - Added a machine-readable current-release catalog and automated repository validation.
 - Added structured bug and feature-request templates.
 
+## v0.3.82 beta — 2026-08-22
+
+- Published the accepted unsigned schema-47 Windows x64 and static Linux x64 packages without rebuilding them.
+- Added an immutable, commit-pinned copy of the v0.3.82 update manifest for redirect-free checks by v0.3.81 packages.
+- Qualified the first real packaged updater transaction: exact public v0.3.81 Windows and Linux executables stage and verify their native v0.3.82 GitHub Release archives.
+- Proved staging replay is byte-stable, conflicting output fails closed, and the prior packages remain unchanged and executable.
+- Qualified v0.3.81-to-v0.3.82 same-schema data, receipt, credential custody, backup, and restore preservation on both platforms.
+- Kept extraction, activation, data migration, rollback orchestration, publisher authentication, signing, and provenance outside this staging-only release.
+
+[Release notes and downloads](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.82)
+
 ## v0.3.81 beta — 2026-08-22
 
 - Published the accepted unsigned schema-47 Windows x64 and static Linux x64 packages without rebuilding them.
