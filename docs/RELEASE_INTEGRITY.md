@@ -54,6 +54,6 @@ These are explicitly open release-engineering gaps. TUF separately authenticates
 
 - [`releases/current.json`](../releases/current.json) is the mutable repository catalog pointing to the current accepted release.
 - `relay.update-manifest-v0.3.86.json` on the tagged release is the immutable version-specific update target. [`releases/v0.3.86-update-manifest.json`](../releases/v0.3.86-update-manifest.json) is its byte-identical repository copy.
-- The public TUF repository is rooted at [`/updates/tuf/metadata/`](https://relay-society-beta.rookepoole.chatgpt.site/updates/tuf/metadata/) and currently rotates embedded root v1 to dual-signed root v2. Targets expire after 90 days, snapshot after 30 days, and timestamp after 7 days.
+- The public TUF repository publishes [dual-signed root v2](https://relay-society-beta.rookepoole.chatgpt.site/updates/tuf/metadata/2.root.json) under the fixed `/updates/tuf/metadata/` base and rotates from embedded root v1. Targets expire after 90 days, snapshot after 30 days, and timestamp after 7 days.
 - `SHA256SUMS.txt` on the tagged release contains the package digests.
 - `automaticExecution` is false. No manifest in this beta authorizes unattended replacement or execution.
