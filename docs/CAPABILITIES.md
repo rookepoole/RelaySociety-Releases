@@ -1,6 +1,6 @@
-# Relay Society v0.3.80 capabilities
+# Relay Society v0.3.81 capabilities
 
-This is the evidence-bounded public inventory for the accepted v0.3.80/schema-47 beta. “Implemented” means the end-user path exists. It does not expand a feature beyond the boundary stated beside it.
+This is the evidence-bounded public inventory for the accepted v0.3.81/schema-47 beta. “Implemented” means the end-user path exists. It does not expand a feature beyond the boundary stated beside it.
 
 ## Core product
 
@@ -100,6 +100,19 @@ Implemented:
 
 Boundary: a normal backup and portable recovery material cover different state. Users must retain both when moving machines or OS identities.
 
+### Update checks and verified staging — Beta
+
+Implemented:
+
+- read-only `check-update` against the exact Relay Society beta manifest;
+- explicit `stage-update --confirm-unsigned-beta` for the native immutable GitHub Release asset;
+- strict repository, tag, filename, target, format, byte-length, and SHA-256 identity checks;
+- bounded streaming download followed by atomic no-overwrite archive and receipt publication;
+- Windows and Linux one-click helpers that require typing the exact target version;
+- exact-package qualification of current/no-write behavior, rollback rejection, confirmation enforcement, and no mutation without confirmation.
+
+Boundary: staging never extracts, executes, activates, stops Relay, opens data, changes launch links, or removes rollback material. v0.3.81 is the first updater-capable package; publisher-authenticated metadata, a real packaged-updater-to-later-release transaction, automatic activation, and automatic data rollback remain open.
+
 ### No-value settlement — Advanced beta
 
 Implemented first production slice:
@@ -113,7 +126,7 @@ Implemented first production slice:
 - unrelated payouts while a challenged allocation remains isolated;
 - immutable balanced double-entry transactions, balances, payouts, and settlement receipts;
 - all eight settlement operations in the 107-operation generated Python and TypeScript clients and the requester/participant Control Room;
-- Windows and Linux schema-40-to-41 migration, the schema-41 v0.3.72-to-v0.3.73 binary upgrade, schema-41-to-43 v0.3.73-to-v0.3.75 migration, schema-43-to-44 v0.3.75-to-v0.3.76 migration, v0.3.76-to-v0.3.77 same-schema upgrade, schema-44-to-45 v0.3.77-to-v0.3.78 migration, schema-45-to-46 v0.3.78-to-v0.3.79 migration, and schema-46-to-47 v0.3.79-to-v0.3.80 migration with receipt verification, backup, and restore without invented settlement or cultural history.
+- Windows and Linux schema-40-to-41 migration, the schema-41 v0.3.72-to-v0.3.73 binary upgrade, schema-41-to-43 v0.3.73-to-v0.3.75 migration, schema-43-to-44 v0.3.75-to-v0.3.76 migration, v0.3.76-to-v0.3.77 same-schema upgrade, schema-44-to-45 v0.3.77-to-v0.3.78 migration, schema-45-to-46 v0.3.78-to-v0.3.79 migration, schema-46-to-47 v0.3.79-to-v0.3.80 migration, and v0.3.80-to-v0.3.81 same-schema upgrade with receipt verification, backup, and restore without invented settlement or cultural history.
 
 Boundary: simulator credits cannot be purchased, redeemed, sent outside Relay, or described as money. `liveValue` remains false. Full AP2/SD-JWT/delegation, a real payment-provider SPI, and live-value legal/security/provider clearance remain open; live payments are prohibited.
 
@@ -156,7 +169,7 @@ Implemented:
 - Windows and Linux helpers that select the exact driver and model; Windows qualification includes real native Ollama discovery/execution;
 - evidence reconciliation for deliberately compatible services.
 
-Boundary: v0.3.80 accepts governed non-streaming text through five exact built-in driver revisions. OpenAI, Anthropic, and Gemini have deterministic exact-wire qualification but no live-account claim without owner credentials. Provider OAuth/enterprise identity transports, general streaming, tools, embeddings, non-text modalities, and third-party driver extensions are not implemented. The qualified `qwen3:8b` model is not a dependency; this release does not promise every provider or model.
+Boundary: v0.3.81 accepts governed non-streaming text through five exact built-in driver revisions. OpenAI, Anthropic, and Gemini have deterministic exact-wire qualification but no live-account claim without owner credentials. Provider OAuth/enterprise identity transports, general streaming, tools, embeddings, non-text modalities, and third-party driver extensions are not implemented. The qualified `qwen3:8b` model is not a dependency; this release does not promise every provider or model.
 
 ### Framework integrations — Advanced beta
 

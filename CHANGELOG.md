@@ -9,6 +9,18 @@ This file records public release-channel and documentation changes. Product chan
 - Added a machine-readable current-release catalog and automated repository validation.
 - Added structured bug and feature-request templates.
 
+## v0.3.81 beta — 2026-08-22
+
+- Published the accepted unsigned schema-47 Windows x64 and static Linux x64 packages without rebuilding them.
+- Added read-only exact-manifest update checks and explicit unsigned-beta staging for the native immutable GitHub Release asset.
+- Added one-click Windows/Linux helpers that display the boundary and require typing the exact target version before staging.
+- Enforced repository, tag, filename, target, format, length, and SHA-256 identities plus atomic no-overwrite archive/receipt publication.
+- Kept staging non-executing: it never extracts, activates, stops Relay, opens data, changes links, or removes rollback material.
+- Qualified fresh launch, real OS custody, clean-installed clients, updater policy/helpers, and v0.3.80-to-v0.3.81 same-schema data/custody/backup preservation on both platforms.
+- Kept the bootstrap boundary explicit: v0.3.81 is the first packaged updater, metadata/packages remain unsigned, and activation/data rollback remain manual.
+
+[Release notes and downloads](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.81)
+
 ## v0.3.80 beta — 2026-08-22
 
 - Published the accepted unsigned schema-47 Windows x64 and static Linux x64 packages without rebuilding them.
