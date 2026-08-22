@@ -1,30 +1,30 @@
 # Relay Society beta: exact getting-started guide
 
-This guide applies to the accepted unsigned Relay Society v0.3.81/schema-47 Windows x64 and Linux x64 packages. macOS has no accepted native artifact.
+This guide applies to the accepted unsigned Relay Society v0.3.82/schema-47 Windows x64 and Linux x64 packages. macOS has no accepted native artifact.
 
 ## Download first
 
-Use only the assets attached to the [v0.3.81 GitHub release](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.81).
+Use only the assets attached to the [v0.3.82 GitHub release](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.82).
 
 | Platform | File | Required SHA-256 |
 | --- | --- | --- |
-| Windows x64 | `Relay-Society-v0.3.81-windows-x64.zip` | `76ac7045c3af23fab0b15f497346ec9d797c19cb92cff181fb51d61f1b6a69ac` |
-| Linux x64 | `Relay-Society-v0.3.81-linux-x64.tar.gz` | `e8adf5fb6eb6a48f73d3010dd8650afbef16b1c4e846355e58bb9b17a1968ecb` |
+| Windows x64 | `Relay-Society-v0.3.82-windows-x64.zip` | `c43a6d07e341c2fbf1475960fc9bd6182b7f8242b9d7b0546f60e95c6be20336` |
+| Linux x64 | `Relay-Society-v0.3.82-linux-x64.tar.gz` | `116c144be145a7f782714743d3ad2d17fe4333ec1f1e9f3b28b336c7fc7a3ee8` |
 
 Do not run a package when the complete digest differs. See [Release integrity](RELEASE_INTEGRITY.md) for verification details and limitations.
 
 ## Windows x64
 
-1. Download `Relay-Society-v0.3.81-windows-x64.zip`.
+1. Download `Relay-Society-v0.3.82-windows-x64.zip`.
 2. Open PowerShell in the download directory and run:
 
    ```powershell
-   Get-FileHash .\Relay-Society-v0.3.81-windows-x64.zip -Algorithm SHA256
+   Get-FileHash .\Relay-Society-v0.3.82-windows-x64.zip -Algorithm SHA256
    ```
 
 3. Require the complete result to equal `76ac7045c3af23fab0b15f497346ec9d797c19cb92cff181fb51d61f1b6a69ac`.
 4. In File Explorer, right-click the ZIP and choose **Extract All**.
-5. Open the extracted `Relay-Society-v0.3.81-windows-x64` directory. Do not launch from inside the ZIP.
+5. Open the extracted `Relay-Society-v0.3.82-windows-x64` directory. Do not launch from inside the ZIP.
 6. Double-click **Launch Relay Society.cmd** and keep the console window open.
 7. The launcher opens the Control Room at `http://127.0.0.1:7411` and uses a one-use local sign-in code.
 8. Because this beta is unsigned, Windows can show a protection dialog. Verify the complete checksum first. If it matches, choose **More info → Run anyway**.
@@ -37,9 +37,9 @@ Runtime data remains outside the application directory at `%LOCALAPPDATA%\Relay 
 The normal desktop path requires a running, unlocked freedesktop Secret Service in the same user session, normally GNOME Keyring. Headless users must initialize the included Vault Transit path before first launch instead of weakening local key custody.
 
 ```sh
-sha256sum Relay-Society-v0.3.81-linux-x64.tar.gz
-tar -xzf Relay-Society-v0.3.81-linux-x64.tar.gz
-cd Relay-Society-v0.3.81-linux-x64
+sha256sum Relay-Society-v0.3.82-linux-x64.tar.gz
+tar -xzf Relay-Society-v0.3.82-linux-x64.tar.gz
+cd Relay-Society-v0.3.82-linux-x64
 ./Install\ for\ Current\ User.sh
 relay-society-control-room
 ```
@@ -112,7 +112,7 @@ The easiest local path is Ollama. Install and start Ollama separately, download 
 
 For a remote service, run **Configure Authenticated Provider** and choose the exact built-in driver: OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, or OpenAI-compatible Chat Completions. Enter the exact HTTPS endpoint, model name, and credential, then use bounded model discovery or an exact manual model ID. Provider credentials stay sealed in Relay's OS-backed vault and are never given to the assignee or retained in cultural evidence. Add `provider:<provider-id>:chat` to the task's allowed tools before invitation and activation. The exact assignee can then invoke the generated client's `runCulturalCycle` operation for one to eight bounded rounds. Invalid or structurally incomplete model output is rejected without creating culture; exact retries replay the retained result.
 
-v0.3.81 retains five immutable non-streaming text driver revisions: native Ollama Chat, OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, and OpenAI-compatible Chat Completions. Windows package qualification includes real native Ollama execution; the three cloud drivers have exact deterministic wire tests but no live-account claim without owner-supplied credentials. Streaming, tools, embeddings, non-text modalities, enterprise transports, and external drivers remain separate work, so this release does not promise every model.
+v0.3.82 retains five immutable non-streaming text driver revisions: native Ollama Chat, OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, and OpenAI-compatible Chat Completions. Windows package qualification includes real native Ollama execution; the three cloud drivers have exact deterministic wire tests but no live-account claim without owner-supplied credentials. Streaming, tools, embeddings, non-text modalities, enterprise transports, and external drivers remain separate work, so this release does not promise every model.
 
 ## Schedule unattended cultural cycles
 
@@ -135,9 +135,9 @@ A normal backup does not contain the Windows Credential Manager or Linux Secret 
 
 ## Update safely
 
-Relay v0.3.81 provides read-only update checks and verified non-executing staging. Open the package and run **Check for Relay Society Update**, or run `relay-society check-update`. The helper shows the exact native release and requires typing its version before `stage-update --confirm-unsigned-beta` may download it.
+Relay v0.3.82 provides read-only update checks and verified non-executing staging. Open the package and run **Check for Relay Society Update**, or run `relay-society check-update`. The helper shows the exact native release and requires typing its version before `stage-update --confirm-unsigned-beta` may download it.
 
-A successful stage stores only the exact archive and a receipt in a new version directory. It never extracts, executes, activates, stops Relay, opens or migrates data, changes shortcuts, or removes a rollback folder. v0.3.81 is the first updater-capable package, so a real updater-to-later-release transaction requires a future release.
+A successful stage stores only the exact archive and a receipt in a new version directory. It never extracts, executes, activates, stops Relay, opens or migrates data, changes shortcuts, or removes a rollback folder. The exact public v0.3.81 Windows and Linux packages have staged and verified their native v0.3.82 archives from GitHub; activation remains manual.
 
 1. Complete and verify the backup steps above.
 2. Stop Relay.

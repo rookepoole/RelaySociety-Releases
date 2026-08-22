@@ -2,9 +2,9 @@
 
 ## Update policy
 
-Relay Society beta activation remains manual and user-confirmed. v0.3.81 adds a read-only `check-update` command and verified, non-executing `stage-update --confirm-unsigned-beta` transaction for the exact native GitHub Release asset. It does not silently extract, execute, activate, stop Relay, open data, change links, or delete a rollback package.
+Relay Society beta activation remains manual and user-confirmed. v0.3.82 retains the read-only `check-update` command and verified, non-executing `stage-update --confirm-unsigned-beta` transaction for the exact native GitHub Release asset. It does not silently extract, execute, activate, stop Relay, open data, change links, or delete a rollback package.
 
-GitHub Releases is the canonical binary store. The mutable [`releases/current.json`](../releases/current.json) catalog helps humans and repository checks find the current tag. Every tag also carries an immutable version-specific update manifest.
+GitHub Releases is the canonical binary store. The mutable [`releases/current.json`](../releases/current.json) catalog helps humans and repository checks find the current tag. Every tag also carries an immutable version-specific update manifest. The exact v0.3.82 manifest is also committed at [`releases/v0.3.82-update-manifest.json`](../releases/v0.3.82-update-manifest.json), allowing v0.3.81's redirect-refusing checker to use a commit-pinned GitHub raw URL.
 
 ## Before upgrading
 
@@ -20,7 +20,7 @@ The normal backup does not contain the Windows Credential Manager or Linux Secre
 
 Run the package's **Check for Relay Society Update** helper, or run `relay-society check-update`. The helper requires typing the exact target version before staging. The transaction restricts metadata and asset identities to the Relay Society GitHub repository, native target, immutable tag/filename, declared byte length, and SHA-256. It writes into a new no-overwrite version directory and retains a receipt.
 
-Because v0.3.81 is the first package containing the updater, the first real older-packaged-updater-to-newer-release staging transaction requires a future immutable release. Metadata and packages are unsigned; successful staging is not publisher-authenticated installation.
+The exact public v0.3.81 Windows and Linux executables have completed the first real packaged-updater-to-newer-release transaction against v0.3.82: read-only check, native archive download, byte-length and SHA-256 verification, receipt publication, byte-stable replay, collision refusal, and an unchanged prior package. Metadata and packages remain unsigned; successful staging is not publisher-authenticated installation or activation.
 
 ## Activate the new version manually
 
@@ -36,7 +36,7 @@ Because v0.3.81 is the first package containing the updater, the first real olde
 
 SQLite migrations are numbered and transactional. A binary older than the current data schema refuses to open it.
 
-The exact v0.3.71/schema-40 to v0.3.72/schema-41 adjacent migration and v0.3.72-to-v0.3.73 same-schema upgrade remain qualified. The exact v0.3.73/schema-41 to v0.3.75/schema-43 migration and v0.3.75/schema-43 to v0.3.76/schema-44 migration install the cultural schemas transactionally. The v0.3.76-to-v0.3.77 same-schema upgrade, v0.3.77/schema-44 to v0.3.78/schema-45 migration, v0.3.78/schema-45 to v0.3.79/schema-46 migration, v0.3.79/schema-46 to v0.3.80/schema-47 migration, and v0.3.80-to-v0.3.81 same-schema upgrade are qualified on Windows Credential Manager and Linux Secret Service. These paths preserve canonical task, event, artifact, receipt, settlement, culture, specialization, provider, schedule, and credential-custody state, verify the prior receipt, and pass authenticated backup/restore plus post-restore diagnostics. This evidence does not replace the user's own backup.
+The exact v0.3.71/schema-40 to v0.3.72/schema-41 adjacent migration and v0.3.72-to-v0.3.73 same-schema upgrade remain qualified. The exact v0.3.73/schema-41 to v0.3.75/schema-43 migration and v0.3.75/schema-43 to v0.3.76/schema-44 migration install the cultural schemas transactionally. The v0.3.76-to-v0.3.77 same-schema upgrade, v0.3.77/schema-44 to v0.3.78/schema-45 migration, v0.3.78/schema-45 to v0.3.79/schema-46 migration, v0.3.79/schema-46 to v0.3.80/schema-47 migration, v0.3.80-to-v0.3.81 same-schema upgrade, and v0.3.81-to-v0.3.82 same-schema upgrade are qualified on Windows Credential Manager and Linux Secret Service. These paths preserve canonical task, event, artifact, receipt, settlement, culture, specialization, provider, schedule, and credential-custody state, verify the prior receipt, and pass authenticated backup/restore plus post-restore diagnostics. This evidence does not replace the user's own backup.
 
 ## Rollback
 
