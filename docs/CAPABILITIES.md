@@ -1,6 +1,6 @@
-# Relay Society v0.3.84 capabilities
+# Relay Society v0.3.86 capabilities
 
-This is the evidence-bounded public inventory for the accepted v0.3.84/schema-47 beta. “Implemented” means the end-user path exists. It does not expand a feature beyond the boundary stated beside it.
+This is the evidence-bounded public inventory for the accepted v0.3.86/schema-47 beta. “Implemented” means the end-user path exists. It does not expand a feature beyond the boundary stated beside it.
 
 ## Core product
 
@@ -104,15 +104,17 @@ Boundary: a normal backup and portable recovery material cover different state. 
 
 Implemented:
 
-- read-only `check-update` against the exact Relay Society beta manifest;
-- explicit `stage-update --confirm-unsigned-beta` for the native immutable GitHub Release asset;
-- strict repository, tag, filename, target, format, byte-length, and SHA-256 identity checks;
+- read-only `check-update` against a TUF-authenticated `latest.json` target;
+- embedded root v1, real dual-signed root-v2 rotation, and removal of the v1 root-role key;
+- expiring targets/snapshot/timestamp roles plus persistent rollback-protection state and an exclusive metadata lock;
+- `stage-update` with no unsigned-metadata bypass for the native immutable GitHub Release asset;
+- strict repository, tag, filename, target, format, signed byte-length, and SHA-256 identity checks;
 - bounded streaming download followed by atomic no-overwrite archive and receipt publication;
-- Windows and Linux one-click helpers that require typing the exact target version;
-- exact-package qualification of current/no-write behavior, rollback rejection, confirmation enforcement, and no mutation without confirmation.
-- exact public v0.3.83 Windows/Linux package qualification against v0.3.84 for real GitHub staging, safe extraction, verified backup, immutable installation, atomic activation, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, no rollback mutation of the post-activation data state, and unchanged prior-package bytes.
+- Windows and Linux one-click helpers with a separate exact activation phrase;
+- exact-package qualification of current/no-write behavior, persistent rollback rejection, tampered metadata rejection, and signed-but-expired timestamp rejection;
+- exact public v0.3.85 Windows/Linux package qualification against v0.3.86 for TUF authentication, real GitHub staging, safe extraction, verified backup, immutable installation, atomic activation, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, no rollback mutation of the post-activation data state, and unchanged prior-package bytes.
 
-Boundary: staging never extracts, executes, activates, stops Relay, opens data, changes launch links, or removes rollback material. Publisher-authenticated metadata, automatic activation, and automatic data rollback remain open.
+Boundary: staging never extracts, executes, activates, stops Relay, opens data, changes launch links, or removes rollback material. TUF does not provide OS package signing, provenance, reproducibility, transparency, health-based rollback, or data rollback; those remain open.
 
 ### No-value settlement — Advanced beta
 
@@ -127,7 +129,7 @@ Implemented first production slice:
 - unrelated payouts while a challenged allocation remains isolated;
 - immutable balanced double-entry transactions, balances, payouts, and settlement receipts;
 - all eight settlement operations in the 107-operation generated Python and TypeScript clients and the requester/participant Control Room;
-- Windows and Linux schema-40-to-41 migration, the schema-41 v0.3.72-to-v0.3.73 binary upgrade, schema-41-to-43 v0.3.73-to-v0.3.75 migration, schema-43-to-44 v0.3.75-to-v0.3.76 migration, v0.3.76-to-v0.3.77 same-schema upgrade, schema-44-to-45 v0.3.77-to-v0.3.78 migration, schema-45-to-46 v0.3.78-to-v0.3.79 migration, schema-46-to-47 v0.3.79-to-v0.3.80 migration, v0.3.80-to-v0.3.81 same-schema upgrade, v0.3.81-to-v0.3.82 same-schema upgrade, and v0.3.83-to-v0.3.84 same-schema activation/rollback with receipt verification and backup without invented settlement or cultural history.
+- Windows and Linux schema-40-to-41 migration, the schema-41 v0.3.72-to-v0.3.73 binary upgrade, schema-41-to-43 v0.3.73-to-v0.3.75 migration, schema-43-to-44 v0.3.75-to-v0.3.76 migration, v0.3.76-to-v0.3.77 same-schema upgrade, schema-44-to-45 v0.3.77-to-v0.3.78 migration, schema-45-to-46 v0.3.78-to-v0.3.79 migration, schema-46-to-47 v0.3.79-to-v0.3.80 migration, v0.3.80-to-v0.3.81 same-schema upgrade, v0.3.81-to-v0.3.82 same-schema upgrade, and v0.3.85-to-v0.3.86 same-schema authenticated activation/rollback with receipt verification and backup without invented settlement or cultural history.
 
 Boundary: simulator credits cannot be purchased, redeemed, sent outside Relay, or described as money. `liveValue` remains false. Full AP2/SD-JWT/delegation, a real payment-provider SPI, and live-value legal/security/provider clearance remain open; live payments are prohibited.
 
@@ -170,7 +172,7 @@ Implemented:
 - Windows and Linux helpers that select the exact driver and model; Windows qualification includes real native Ollama discovery/execution;
 - evidence reconciliation for deliberately compatible services.
 
-Boundary: v0.3.84 accepts governed non-streaming text through five exact built-in driver revisions. OpenAI, Anthropic, and Gemini have deterministic exact-wire qualification but no live-account claim without owner credentials. Provider OAuth/enterprise identity transports, general streaming, tools, embeddings, non-text modalities, and third-party driver extensions are not implemented. The qualified `qwen3:8b` model is not a dependency; this release does not promise every provider or model.
+Boundary: v0.3.86 accepts governed non-streaming text through five exact built-in driver revisions. OpenAI, Anthropic, and Gemini have deterministic exact-wire qualification but no live-account claim without owner credentials. Provider OAuth/enterprise identity transports, general streaming, tools, embeddings, non-text modalities, and third-party driver extensions are not implemented. The qualified `qwen3:8b` model is not a dependency; this release does not promise every provider or model.
 
 ### Framework integrations — Advanced beta
 
@@ -255,7 +257,7 @@ Boundary: narrow verified slices exist. Automatic enrollment, a complete remote-
 | Gate | Area | Current public status |
 | --- | --- | --- |
 | G0 | Constitutional specification | Complete |
-| G1 | Local contract runtime | Partial; this is where the end-user beta lives |
+| G1 | Local contract runtime | Partial; the end-user beta and publisher-authenticated TUF update channel live here |
 | G2 | Framework and protocol bridge | Partial |
 | G3 | Identity and capability trust | Partial |
 | G4 | Evidence-based reputation | Partial |
@@ -264,4 +266,4 @@ Boundary: narrow verified slices exist. Automatic enrollment, a complete remote-
 | G7 | Settlement | Partial; the bounded no-value simulator slice is accepted, while live-value settlement remains prohibited |
 | G8 | Society laboratory | Partial; shared culture, automatic descriptive specialization discovery, manual and finite unattended model cycles, and the deterministic diffusion lab are accepted on Windows and Linux |
 
-The next release-critical gaps are live-cloud qualification, a stable external/enterprise driver boundary, separately governed streaming/tools/non-text capabilities, source publication and repeatable CI provenance, signed packages, safe native updating and rollback, and independent-machine evidence. Native macOS remains deferred until after the Windows/Linux 1.0 path. Gate 8 additionally needs coordinated multi-agent cultural generation, profession certification or automatic work assignment, consequential institutions, wider metrics/uncertainty, and society-scale observation.
+The next release-critical gaps are live-cloud qualification, a stable external/enterprise driver boundary, separately governed streaming/tools/non-text capabilities, source publication and repeatable CI provenance, OS-signed packages, automatic health/data rollback, and independent-machine evidence. Native macOS remains deferred until after the Windows/Linux 1.0 path. Gate 8 additionally needs coordinated multi-agent cultural generation, profession certification or automatic work assignment, consequential institutions, wider metrics/uncertainty, and society-scale observation.

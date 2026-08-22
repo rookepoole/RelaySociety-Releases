@@ -1,30 +1,30 @@
 # Relay Society beta: exact getting-started guide
 
-This guide applies to the accepted unsigned Relay Society v0.3.84/schema-47 Windows x64 and Linux x64 packages. macOS has no accepted native artifact.
+This guide applies to the accepted Relay Society v0.3.86/schema-47 Windows x64 and static-Linux x64 beta packages. Update metadata is publisher-authenticated with TUF; the archives are not yet OS code-signed. macOS has no accepted native artifact.
 
 ## Download first
 
-Use only the assets attached to the [v0.3.84 GitHub release](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.84).
+Use only the assets attached to the [v0.3.86 GitHub release](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.86).
 
 | Platform | File | Required SHA-256 |
 | --- | --- | --- |
-| Windows x64 | `Relay-Society-v0.3.84-windows-x64.zip` | `76e8cd79767a3bddead1bb22c446bbbe8a3d4387fc6c7c077c315a24750ea4b2` |
-| Linux x64 | `Relay-Society-v0.3.84-linux-x64.tar.gz` | `5b0f89ad3998e6fe7cd9a8d595a4aa2accbc87a685ed4da4fc9b941349578c5c` |
+| Windows x64 | `Relay-Society-v0.3.86-windows-x64.zip` | `4dff99d77de5ebfc7c4e6251b205564e6c556e1ff272a5a9c9152e8eb870e02d` |
+| Linux x64 | `Relay-Society-v0.3.86-linux-x64.tar.gz` | `89096dd225218d1a92c6928015903d2ed002cf283bfcf9800e5f670c3832ccfe` |
 
 Do not run a package when the complete digest differs. See [Release integrity](RELEASE_INTEGRITY.md) for verification details and limitations.
 
 ## Windows x64
 
-1. Download `Relay-Society-v0.3.84-windows-x64.zip`.
+1. Download `Relay-Society-v0.3.86-windows-x64.zip`.
 2. Open PowerShell in the download directory and run:
 
    ```powershell
-   Get-FileHash .\Relay-Society-v0.3.84-windows-x64.zip -Algorithm SHA256
+   Get-FileHash .\Relay-Society-v0.3.86-windows-x64.zip -Algorithm SHA256
    ```
 
 3. Require the complete result to equal `76e8cd79767a3bddead1bb22c446bbbe8a3d4387fc6c7c077c315a24750ea4b2`.
 4. In File Explorer, right-click the ZIP and choose **Extract All**.
-5. Open the extracted `Relay-Society-v0.3.84-windows-x64` directory. Do not launch from inside the ZIP.
+5. Open the extracted `Relay-Society-v0.3.86-windows-x64` directory. Do not launch from inside the ZIP.
 6. Double-click **Launch Relay Society.cmd** and keep the console window open.
 7. The launcher opens the Control Room at `http://127.0.0.1:7411` and uses a one-use local sign-in code.
 8. Because this beta is unsigned, Windows can show a protection dialog. Verify the complete checksum first. If it matches, choose **More info → Run anyway**.
@@ -37,9 +37,9 @@ Runtime data remains outside the application directory at `%LOCALAPPDATA%\Relay 
 The normal desktop path requires a running, unlocked freedesktop Secret Service in the same user session, normally GNOME Keyring. Headless users must initialize the included Vault Transit path before first launch instead of weakening local key custody.
 
 ```sh
-sha256sum Relay-Society-v0.3.84-linux-x64.tar.gz
-tar -xzf Relay-Society-v0.3.84-linux-x64.tar.gz
-cd Relay-Society-v0.3.84-linux-x64
+sha256sum Relay-Society-v0.3.86-linux-x64.tar.gz
+tar -xzf Relay-Society-v0.3.86-linux-x64.tar.gz
+cd Relay-Society-v0.3.86-linux-x64
 ./Install\ for\ Current\ User.sh
 relay-society-control-room
 ```
@@ -112,7 +112,7 @@ The easiest local path is Ollama. Install and start Ollama separately, download 
 
 For a remote service, run **Configure Authenticated Provider** and choose the exact built-in driver: OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, or OpenAI-compatible Chat Completions. Enter the exact HTTPS endpoint, model name, and credential, then use bounded model discovery or an exact manual model ID. Provider credentials stay sealed in Relay's OS-backed vault and are never given to the assignee or retained in cultural evidence. Add `provider:<provider-id>:chat` to the task's allowed tools before invitation and activation. The exact assignee can then invoke the generated client's `runCulturalCycle` operation for one to eight bounded rounds. Invalid or structurally incomplete model output is rejected without creating culture; exact retries replay the retained result.
 
-v0.3.84 retains five immutable non-streaming text driver revisions: native Ollama Chat, OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, and OpenAI-compatible Chat Completions. Windows package qualification includes real native Ollama execution; the three cloud drivers have exact deterministic wire tests but no live-account claim without owner-supplied credentials. Streaming, tools, embeddings, non-text modalities, enterprise transports, and external drivers remain separate work, so this release does not promise every model.
+v0.3.86 retains five immutable non-streaming text driver revisions: native Ollama Chat, OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, and OpenAI-compatible Chat Completions. Windows package qualification includes real native Ollama execution; the three cloud drivers have exact deterministic wire tests but no live-account claim without owner-supplied credentials. Streaming, tools, embeddings, non-text modalities, enterprise transports, and external drivers remain separate work, so this release does not promise every model.
 
 ## Schedule unattended cultural cycles
 
@@ -135,12 +135,12 @@ A normal backup does not contain the Windows Credential Manager or Linux Secret 
 
 ## Update safely
 
-Relay v0.3.84 provides read-only checks, verified non-executing staging, user-confirmed activation, and same-schema rollback. Open the package and run **Check for Relay Society Update**. The helper confirms unsigned staging first, then separately requires the exact `ACTIVATE vX` phrase.
+Relay v0.3.86 provides publisher-authenticated TUF checks, verified non-executing staging, user-confirmed activation, and same-schema rollback. Open the package and run **Check for Relay Society Update**. Relay rotates from its embedded root v1 to root v2, enforces metadata expiry and persistent rollback protection, and has no unsigned-metadata bypass. The helper separately requires the exact `ACTIVATE vX` phrase.
 
-A successful stage stores only the exact archive and receipt. Activation re-verifies that material, copies the current exact package, safely extracts the target into a second immutable directory, creates and verifies a fresh backup when data is initialized, and atomically selects the target. The exact public v0.3.83 Windows and Linux packages have completed this transaction to v0.3.84 and rolled back without changing Relay data.
+A successful stage stores only the exact archive and authenticated receipt. Activation re-verifies that material, copies the current exact package, safely extracts the target into a second immutable directory, creates and verifies a fresh backup when data is initialized, and atomically selects the target. The exact public v0.3.85 Windows and Linux packages completed this transaction to v0.3.86 and rolled back without changing Relay data. Exact v0.3.86 packages also reject signed-but-expired timestamp metadata.
 
 1. Stop Relay.
-2. Run **Check for Relay Society Update** and confirm unsigned staging.
+2. Run **Check for Relay Society Update** and require TUF authentication to pass.
 3. Review the staged target and type the exact activation phrase.
 4. Launch normally; the launcher dispatches to the verified active package.
 5. Run `relay-society doctor` and verify an existing receipt.
@@ -166,4 +166,4 @@ To downgrade after a schema upgrade, restore the matching pre-upgrade backup rat
 - The default product is single-administrator and local-first, not multi-tenant identity infrastructure.
 - Same-user malware and hostile worker code are outside the security boundary.
 - External effects are not globally exactly once; ambiguous outcomes quarantine rather than silently repeat.
-- Native macOS, signed metadata/packages, provenance, reproducible distributions, automatic update activation/data rollback, full public reputation, broader council governance modes, live-value settlement, full AP2/SD-JWT/delegation, a real payment provider, live-cloud provider qualification, external/enterprise model drivers, streaming/tools/non-text model capabilities, coordinated multi-agent cultural generation, profession certification or automatic work assignment, consequential institutions, and society-scale simulation remain open work.
+- Native macOS, OS code-signed packages, provenance, reproducible distributions, automatic health/data rollback, full public reputation, broader council governance modes, live-value settlement, full AP2/SD-JWT/delegation, a real payment provider, live-cloud provider qualification, external/enterprise model drivers, streaming/tools/non-text model capabilities, coordinated multi-agent cultural generation, profession certification or automatic work assignment, consequential institutions, and society-scale simulation remain open work.

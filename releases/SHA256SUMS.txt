@@ -1,2 +1,2 @@
-76e8cd79767a3bddead1bb22c446bbbe8a3d4387fc6c7c077c315a24750ea4b2  Relay-Society-v0.3.84-windows-x64.zip
-5b0f89ad3998e6fe7cd9a8d595a4aa2accbc87a685ed4da4fc9b941349578c5c  Relay-Society-v0.3.84-linux-x64.tar.gz
+4dff99d77de5ebfc7c4e6251b205564e6c556e1ff272a5a9c9152e8eb870e02d  Relay-Society-v0.3.86-windows-x64.zip
+89096dd225218d1a92c6928015903d2ed002cf283bfcf9800e5f670c3832ccfe  Relay-Society-v0.3.86-linux-x64.tar.gz
