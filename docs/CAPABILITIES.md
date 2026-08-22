@@ -110,7 +110,7 @@ Implemented:
 - bounded streaming download followed by atomic no-overwrite archive and receipt publication;
 - Windows and Linux one-click helpers that require typing the exact target version;
 - exact-package qualification of current/no-write behavior, rollback rejection, confirmation enforcement, and no mutation without confirmation.
-- exact public v0.3.83 Windows/Linux package qualification against v0.3.84 for real GitHub staging, safe extraction, verified backup, immutable installation, atomic activation, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, and unchanged Relay data and prior-package bytes.
+- exact public v0.3.83 Windows/Linux package qualification against v0.3.84 for real GitHub staging, safe extraction, verified backup, immutable installation, atomic activation, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, no rollback mutation of the post-activation data state, and unchanged prior-package bytes.
 
 Boundary: staging never extracts, executes, activates, stops Relay, opens data, changes launch links, or removes rollback material. Publisher-authenticated metadata, automatic activation, and automatic data rollback remain open.
 

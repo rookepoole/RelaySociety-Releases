@@ -116,7 +116,7 @@ Before every activation:
 5. Launch normally, run `relay-society doctor`, and verify an existing receipt.
 6. Keep the retained prior package and fresh pre-activation backup until the new version is exercised.
 
-The exact public v0.3.83 Windows and Linux packages have completed the real v0.3.84 transaction: public download, exact archive/package verification, fresh backup, immutable installation, atomic selection, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, and unchanged Relay data. Metadata and packages are still unsigned; automatic health rollback and data rollback are not implemented. See [Updates, rollback, and the release channel](docs/UPDATES.md) for the complete contract.
+The exact public v0.3.83 Windows and Linux packages have completed the real v0.3.84 transaction: public download, exact archive/package verification, fresh backup, immutable installation, atomic selection, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, and no rollback mutation of the post-activation Relay data state. Metadata and packages are still unsigned; automatic health rollback and data rollback are not implemented. See [Updates, rollback, and the release channel](docs/UPDATES.md) for the complete contract.
 
 ## Honest beta boundaries
 
