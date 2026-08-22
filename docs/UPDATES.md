@@ -20,7 +20,7 @@ The normal backup does not contain the Windows Credential Manager or Linux Secre
 
 Run the package's **Check for Relay Society Update** helper, or run `relay-society check-update`. The helper requires typing the exact target version before staging. The transaction restricts metadata and asset identities to the Relay Society GitHub repository, native target, immutable tag/filename, declared byte length, and SHA-256. It writes into a new no-overwrite version directory and retains a receipt.
 
-The exact public v0.3.83 Windows and Linux executables have completed the real transaction against v0.3.84: read-only check, native archive download, byte-length and SHA-256 verification, receipt publication, safe private extraction, complete package inventory verification, fresh backup, immutable installation, atomic active-record replacement, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, and unchanged data and prior-package bytes. Metadata and packages remain unsigned and are not publisher-authenticated.
+The exact public v0.3.83 Windows and Linux executables have completed the real transaction against v0.3.84: read-only check, native archive download, byte-length and SHA-256 verification, receipt publication, safe private extraction, complete package inventory verification, fresh backup, immutable installation, atomic active-record replacement, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, no rollback mutation of the post-activation data state, and unchanged prior-package bytes. Metadata and packages remain unsigned and are not publisher-authenticated.
 
 ## Activate the new version
 
