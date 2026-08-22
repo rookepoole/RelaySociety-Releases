@@ -2,12 +2,12 @@
 
 ## Supported versions
 
-Relay Society is currently an unsigned beta. Security fixes are evaluated for the latest accepted beta only.
+Relay Society is currently a beta with publisher-authenticated TUF update metadata and non-code-signed platform archives. Security fixes are evaluated for the latest accepted beta only.
 
 | Version | Supported |
 | --- | --- |
-| 0.3.84 | Yes |
-| 0.3.81 | No; upgrade to the current beta |
+| 0.3.86 | Yes |
+| 0.3.85 | Bootstrap/rollback only; upgrade to the current beta |
 | Earlier betas | No; reproduce against the current beta first |
 
 ## Report a vulnerability privately
@@ -37,12 +37,13 @@ This beta does not yet publish a formal response-time SLA. Reports will be asses
 - Provider keys are sealed and injected only into bounded provider requests. Participants receive normalized results rather than provider credentials.
 - Durable state uses SQLite WAL, transactional migrations, exclusive data locking, append-only controls, hash chains, and signed recovery checkpoints.
 - Terminal receipts and portable evidence bundles support offline integrity checking. They do not independently provide trusted time or live revocation.
+- The updater embeds TUF root v1, rotates to dual-signed root v2, verifies expiring targets/snapshot/timestamp roles, and persists rollback state before accepting archive length and SHA-256. It has no unsigned-metadata bypass.
 
 ## Explicit non-claims
 
 The current beta does not claim:
 
-- signed packages, notarization, reproducible-build seals, or independent-machine provenance;
+- Authenticode/distribution package signing, notarization, reproducible-build seals, or independent-machine provenance; TUF authenticates update metadata and archive hashes, not native executables to the OS;
 - a hostile-code sandbox or protection from same-user malware;
 - multi-tenant human identity proof;
 - product-wide or external exactly-once effects;

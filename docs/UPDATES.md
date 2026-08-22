@@ -2,9 +2,9 @@
 
 ## Update policy
 
-Relay Society beta activation is manual and user-confirmed. v0.3.84 retains the read-only `check-update` command and verified, non-executing `stage-update --confirm-unsigned-beta` transaction, then requires a separate exact `ACTIVATE vX` confirmation before it installs or selects a package.
+Relay Society beta activation is manual and user-confirmed. v0.3.86 uses an embedded TUF root for read-only `check-update` and verified, non-executing `stage-update`, then requires a separate exact `ACTIVATE vX` confirmation before it installs or selects a package. There is no unsigned-metadata bypass.
 
-GitHub Releases is the canonical binary store. The mutable [`releases/current.json`](../releases/current.json) catalog helps humans and repository checks find the current tag. Every tag also carries an immutable version-specific update manifest. The exact v0.3.84 manifest is committed at [`releases/v0.3.84-update-manifest.json`](../releases/v0.3.84-update-manifest.json), allowing a checker to use a commit-pinned, redirect-free GitHub raw URL.
+GitHub Releases is the canonical binary store. The mutable [`releases/current.json`](../releases/current.json) catalog helps humans and repository checks find the current tag. The exact v0.3.86 update target is committed at [`releases/v0.3.86-update-manifest.json`](../releases/v0.3.86-update-manifest.json) and is served through the fixed public TUF metadata/targets repository.
 
 ## Before upgrading
 
@@ -18,14 +18,14 @@ The normal backup does not contain the Windows Credential Manager or Linux Secre
 
 ## Check and stage
 
-Run the package's **Check for Relay Society Update** helper, or run `relay-society check-update`. The helper requires typing the exact target version before staging. The transaction restricts metadata and asset identities to the Relay Society GitHub repository, native target, immutable tag/filename, declared byte length, and SHA-256. It writes into a new no-overwrite version directory and retains a receipt.
+Run the package's **Check for Relay Society Update** helper, or run `relay-society check-update`. The checker rotates from embedded root v1 to the current dual-signed root v2, verifies targets/snapshot/timestamp roles, enforces expiry, and persists trusted versions to reject rollback. The transaction restricts asset identities to the Relay Society GitHub repository, native target, immutable tag/filename, declared byte length, and SHA-256. It writes into a new no-overwrite version directory and retains an authenticated receipt.
 
-The exact public v0.3.83 Windows and Linux executables have completed the real transaction against v0.3.84: read-only check, native archive download, byte-length and SHA-256 verification, receipt publication, safe private extraction, complete package inventory verification, fresh backup, immutable installation, atomic active-record replacement, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, no rollback mutation of the post-activation data state, and unchanged prior-package bytes. Metadata and packages remain unsigned and are not publisher-authenticated.
+The exact public v0.3.85 Windows and Linux executables completed the real transaction against v0.3.86: TUF root rotation and publisher authentication, native archive download, byte-length and SHA-256 verification, receipt publication, safe private extraction, complete package inventory verification, fresh backup, immutable installation, atomic active-record replacement, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, no rollback mutation of the post-activation data state, and unchanged prior-package bytes. Exact v0.3.86 packages also reject correctly signed repositories whose timestamp role is expired.
 
 ## Activate the new version
 
 1. Stop Relay and open the new version's GitHub release notes.
-2. Run **Check for Relay Society Update** and confirm unsigned staging.
+2. Run **Check for Relay Society Update** and require TUF authentication to pass.
 3. Review the staged target, then type the exact `ACTIVATE vX` phrase.
 4. Relay re-verifies the archive and every package file, retains immutable current and target directories, and creates a fresh verified backup when data is initialized.
 5. Relay atomically replaces the small `active.json` selection record; normal launchers then verify and dispatch to that package.
@@ -49,6 +49,9 @@ The current beta channel uses:
 - confirmation mode: manual/user-confirmed;
 - automatic execution: false;
 - canonical asset URLs: immutable GitHub release assets;
-- package verification: exact SHA-256 and byte length.
+- publisher authentication: TUF root v1 embedded, dual-signed rotation to root v2;
+- metadata lifetimes: root 366 days, targets 90 days, snapshot 30 days, timestamp 7 days;
+- rollback protection: persistent trusted metadata plus a per-datastore lock;
+- package verification: signed-target SHA-256 and byte length.
 
-Future update work must add publisher-authenticated expiring/rollback-resistant metadata, health-based automatic package rollback, and explicit data rollback orchestration while preserving version/schema compatibility checks and fail-closed verification before any selected package runs.
+Future update work must add OS package signatures, provenance attestations, health-based automatic package rollback, and explicit data rollback orchestration while preserving version/schema compatibility checks and fail-closed verification before any selected package runs. TUF does not replace Authenticode/distribution signing, reproducibility, transparency, or health/data rollback.

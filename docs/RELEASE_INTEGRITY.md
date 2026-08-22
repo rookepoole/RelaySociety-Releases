@@ -2,37 +2,37 @@
 
 ## Canonical artifacts
 
-The canonical public artifacts are attached to the corresponding immutable GitHub release tag. For v0.3.84, use the [release page](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.84).
+The canonical public artifacts are attached to the corresponding immutable GitHub release tag. For v0.3.86, use the [release page](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.86).
 
 Do not trust a filename by itself. Verify the complete byte length and SHA-256 value against the release page, `SHA256SUMS.txt`, and [`releases/current.json`](../releases/current.json).
 
 ## Windows verification
 
 ```powershell
-Get-FileHash .\Relay-Society-v0.3.84-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\Relay-Society-v0.3.86-windows-x64.zip -Algorithm SHA256
 ```
 
 Expected digest:
 
 ```text
-76e8cd79767a3bddead1bb22c446bbbe8a3d4387fc6c7c077c315a24750ea4b2
+4dff99d77de5ebfc7c4e6251b205564e6c556e1ff272a5a9c9152e8eb870e02d
 ```
 
-Expected byte length: `11614184`.
+Expected byte length: `12226875`.
 
 ## Linux verification
 
 ```sh
-sha256sum Relay-Society-v0.3.84-linux-x64.tar.gz
+sha256sum Relay-Society-v0.3.86-linux-x64.tar.gz
 ```
 
 Expected digest:
 
 ```text
-5b0f89ad3998e6fe7cd9a8d595a4aa2accbc87a685ed4da4fc9b941349578c5c
+89096dd225218d1a92c6928015903d2ed002cf283bfcf9800e5f670c3832ccfe
 ```
 
-Expected byte length: `11853266`.
+Expected byte length: `12696686`.
 
 ## What a matching checksum proves
 
@@ -40,7 +40,7 @@ A matching digest proves that the downloaded file is byte-for-byte identical to 
 
 ## What it does not prove
 
-The v0.3.84 packages are unsigned and record `sourceRevision=uncommitted-worktree`. A published checksum does not provide:
+The v0.3.86 archives are not OS code-signed and record `sourceRevision=uncommitted-worktree`. A published checksum—even when its expected value arrived through authenticated TUF metadata—does not provide:
 
 - operating-system code-signing identity;
 - notarization;
@@ -48,11 +48,12 @@ The v0.3.84 packages are unsigned and record `sourceRevision=uncommitted-worktre
 - a reproducible-build seal;
 - proof that the publisher account or release page was never compromised.
 
-These are explicitly open release-engineering gaps. The packages should be used only by beta users who understand and accept that boundary.
+These are explicitly open release-engineering gaps. TUF separately authenticates the publisher's update metadata, verifies archive length and SHA-256, rotates trust roots, enforces role expiry, and persists rollback state. Exact Windows and Linux v0.3.86 packages reject metadata signed by the production timestamp key when that role is expired.
 
 ## Machine-readable records
 
 - [`releases/current.json`](../releases/current.json) is the mutable repository catalog pointing to the current accepted release.
-- `relay.update-manifest-v0.3.84.json` on the tagged release is the immutable version-specific update manifest. [`releases/v0.3.84-update-manifest.json`](../releases/v0.3.84-update-manifest.json) is the byte-identical repository copy available through a commit-pinned, redirect-free raw URL.
+- `relay.update-manifest-v0.3.86.json` on the tagged release is the immutable version-specific update target. [`releases/v0.3.86-update-manifest.json`](../releases/v0.3.86-update-manifest.json) is its byte-identical repository copy.
+- The public TUF repository is rooted at [`/updates/tuf/metadata/`](https://relay-society-beta.rookepoole.chatgpt.site/updates/tuf/metadata/) and currently rotates embedded root v1 to dual-signed root v2. Targets expire after 90 days, snapshot after 30 days, and timestamp after 7 days.
 - `SHA256SUMS.txt` on the tagged release contains the package digests.
 - `automaticExecution` is false. No manifest in this beta authorizes unattended replacement or execution.

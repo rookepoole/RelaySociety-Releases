@@ -9,6 +9,25 @@ This file records public release-channel and documentation changes. Product chan
 - Added a machine-readable current-release catalog and automated repository validation.
 - Added structured bug and feature-request templates.
 
+## v0.3.86 beta — 2026-08-22
+
+- Added publisher-authenticated TUF update metadata with an embedded root v1 and a real dual-signed rotation to root v2.
+- Added separate targets, snapshot, and timestamp signing keys; 90/30/7-day role expiry; persistent rollback state; and an exclusive metadata lock.
+- Removed the unsigned-metadata staging bypass and carried publisher-authentication truth through stage receipts, activation records, status, and rollback outcomes.
+- Qualified the exact public v0.3.85-to-v0.3.86 discovery, GitHub download, activation, replay, and same-schema rollback transaction on Windows and native Ubuntu.
+- Proved the exact v0.3.86 Windows and Linux packages reject tampered, rolled-back, and correctly signed but expired metadata.
+- Kept platform package signing, provenance, reproducibility, health-based rollback, data rollback, and independent-machine proof explicit as separate gaps.
+
+[Release notes and downloads](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.86)
+
+## v0.3.85 beta — 2026-08-22
+
+- Published the exact Windows and static-Linux bootstrap packages with embedded TUF root v1.
+- Retained manual confirmed activation and same-schema rollback as the safe transition point into the authenticated channel.
+- Published exact checksums and the immutable schema-2 update target without claiming package code signing.
+
+[Release notes and downloads](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.85)
+
 ## v0.3.84 beta — 2026-08-22
 
 - Added user-confirmed activation into immutable Windows/Linux version directories with an atomic active-package record.

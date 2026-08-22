@@ -44,9 +44,19 @@ def load_catalog() -> dict:
     if data.get("channel") != "beta" or data.get("prerelease") is not True:
         fail("current catalog must identify the accepted beta prerelease")
     if data.get("automaticExecution") is not False:
-        fail("automaticExecution must remain false for the unsigned beta")
+        fail("automaticExecution must remain false for the beta")
     if data.get("signed") is not False:
-        fail("current unsigned package status must be explicit")
+        fail("current non-code-signed package status must be explicit")
+    if data.get("updateMetadataSigned") is not True:
+        fail("publisher-authenticated update metadata must be explicit")
+    if data.get("updateMetadataScheme") != "TUF":
+        fail("updateMetadataScheme must be TUF")
+    if data.get("tufRootVersion") != 2:
+        fail("tufRootVersion must identify the rotated root v2")
+    if data.get("tufMetadata") != (
+        "https://relay-society-beta.rookepoole.chatgpt.site/updates/tuf/metadata/"
+    ):
+        fail("tufMetadata must use the fixed public Sites repository")
 
     tag = data.get("tag")
     version = data.get("version")
@@ -67,6 +77,17 @@ def load_catalog() -> dict:
         asset_root + f"/relay.update-manifest-{tag}.json"
     ):
         fail("updateManifest URL does not match the current tag")
+
+    manifest_path = ROOT / "releases" / f"{tag}-update-manifest.json"
+    if not manifest_path.is_file():
+        fail(f"missing immutable repository update manifest: {manifest_path.name}")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("schema") != "relay.update-manifest/2":
+        fail("current update manifest must use relay.update-manifest/2")
+    if manifest.get("signed") is not True:
+        fail("current update manifest must require authenticated TUF delivery")
+    if manifest.get("version") != version:
+        fail("current update manifest version does not match the catalog")
 
     platforms = data.get("platforms")
     if not isinstance(platforms, list) or not platforms:
