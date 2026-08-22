@@ -9,6 +9,16 @@ This file records public release-channel and documentation changes. Product chan
 - Added a machine-readable current-release catalog and automated repository validation.
 - Added structured bug and feature-request templates.
 
+## v0.3.84 beta — 2026-08-22
+
+- Added user-confirmed activation into immutable Windows/Linux version directories with an atomic active-package record.
+- Added safe private archive extraction with traversal, link, special-file, duplicate, case-collision, root, inventory, and size limits.
+- Added a fresh verified pre-activation backup for initialized data and fail-closed schema compatibility checks.
+- Added launch-time active-package verification and dispatch plus explicit same-schema rollback that never silently restores user data.
+- Qualified exact public v0.3.83-to-v0.3.84 staging, activation, dispatch, replay, and rollback on Windows and native Ubuntu.
+
+[Release notes and downloads](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.84)
+
 ## v0.3.82 beta — 2026-08-22
 
 - Published the accepted unsigned schema-47 Windows x64 and static Linux x64 packages without rebuilding them.

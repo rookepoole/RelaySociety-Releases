@@ -6,7 +6,7 @@ Relay Society is currently an unsigned beta. Security fixes are evaluated for th
 
 | Version | Supported |
 | --- | --- |
-| 0.3.82 | Yes |
+| 0.3.84 | Yes |
 | 0.3.81 | No; upgrade to the current beta |
 | Earlier betas | No; reproduce against the current beta first |
 
