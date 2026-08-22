@@ -2,34 +2,34 @@
   "catalogVersion": 1,
   "product": "Relay Society",
   "channel": "beta",
-  "version": "0.3.82",
-  "tag": "v0.3.82",
+  "version": "0.3.84",
+  "tag": "v0.3.84",
   "schema": 47,
   "prerelease": true,
   "signed": false,
   "automaticExecution": false,
-  "releasePage": "https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.82",
-  "checksums": "https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.82/SHA256SUMS.txt",
-  "updateManifest": "https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.82/relay.update-manifest-v0.3.82.json",
+  "releasePage": "https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.84",
+  "checksums": "https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.84/SHA256SUMS.txt",
+  "updateManifest": "https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.84/relay.update-manifest-v0.3.84.json",
   "platforms": [
     {
       "platform": "windows",
       "architecture": "x86_64",
       "format": "zip",
-      "file": "Relay-Society-v0.3.82-windows-x64.zip",
-      "bytes": 11407908,
-      "sha256": "c43a6d07e341c2fbf1475960fc9bd6182b7f8242b9d7b0546f60e95c6be20336",
-      "url": "https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.82/Relay-Society-v0.3.82-windows-x64.zip"
+      "file": "Relay-Society-v0.3.84-windows-x64.zip",
+      "bytes": 11614184,
+      "sha256": "76e8cd79767a3bddead1bb22c446bbbe8a3d4387fc6c7c077c315a24750ea4b2",
+      "url": "https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.84/Relay-Society-v0.3.84-windows-x64.zip"
     },
     {
       "platform": "linux",
       "architecture": "x86_64",
       "format": "tar.gz",
       "libc": "musl",
-      "file": "Relay-Society-v0.3.82-linux-x64.tar.gz",
-      "bytes": 11664909,
-      "sha256": "116c144be145a7f782714743d3ad2d17fe4333ec1f1e9f3b28b336c7fc7a3ee8",
-      "url": "https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.82/Relay-Society-v0.3.82-linux-x64.tar.gz"
+      "file": "Relay-Society-v0.3.84-linux-x64.tar.gz",
+      "bytes": 11853266,
+      "sha256": "5b0f89ad3998e6fe7cd9a8d595a4aa2accbc87a685ed4da4fc9b941349578c5c",
+      "url": "https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.84/Relay-Society-v0.3.84-linux-x64.tar.gz"
     }
   ],
   "unsupportedPlatforms": [

@@ -4,20 +4,20 @@
 
 Relay Society is a local-first runtime and Control Room for creating exact task contracts, granting bounded authority, running durable work, retaining evidence, and closing successful tasks with signed receipts.
 
-[Download the latest beta](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.82) · [Exact setup guide](docs/GETTING_STARTED.md) · [Capabilities](docs/CAPABILITIES.md) · [Security](SECURITY.md) · [Report a problem](https://github.com/rookepoole/RelaySociety-Releases/issues/new/choose)
+[Download the latest beta](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.84) · [Exact setup guide](docs/GETTING_STARTED.md) · [Capabilities](docs/CAPABILITIES.md) · [Security](SECURITY.md) · [Report a problem](https://github.com/rookepoole/RelaySociety-Releases/issues/new/choose)
 
 > [!WARNING]
-> Relay Society v0.3.82 is an **unsigned beta**. Windows and Linux x64 packages are available; there is no accepted macOS build yet. Verify the complete SHA-256 digest before running a package. Checksums detect changed bytes, but they are not a substitute for code signing or independently attested provenance.
+> Relay Society v0.3.84 is an **unsigned beta**. Windows and Linux x64 packages are available; there is no accepted macOS build yet. Verify the complete SHA-256 digest before running a package. Checksums detect changed bytes, but they are not a substitute for code signing or independently attested provenance.
 
-## Download v0.3.82 beta
+## Download v0.3.84 beta
 
 | Platform | Package | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| Windows 10/11 x64 | [Portable ZIP](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.82/Relay-Society-v0.3.82-windows-x64.zip) | 11,407,908 bytes | `c43a6d07e341c2fbf1475960fc9bd6182b7f8242b9d7b0546f60e95c6be20336` |
-| Linux x64, static musl | [tar.gz](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.82/Relay-Society-v0.3.82-linux-x64.tar.gz) | 11,664,909 bytes | `116c144be145a7f782714743d3ad2d17fe4333ec1f1e9f3b28b336c7fc7a3ee8` |
+| Windows 10/11 x64 | [Portable ZIP](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.84/Relay-Society-v0.3.84-windows-x64.zip) | 11,614,184 bytes | `76e8cd79767a3bddead1bb22c446bbbe8a3d4387fc6c7c077c315a24750ea4b2` |
+| Linux x64, static musl | [tar.gz](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.84/Relay-Society-v0.3.84-linux-x64.tar.gz) | 11,853,266 bytes | `5b0f89ad3998e6fe7cd9a8d595a4aa2accbc87a685ed4da4fc9b941349578c5c` |
 | macOS | Not available | — | Native qualification, signing, and notarization remain open |
 
-The [v0.3.82 release page](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.82) also contains versioned checksums, release notes, and the immutable machine-readable update manifest. [`releases/current.json`](releases/current.json) is the repository's human- and machine-readable release catalog; it does not authorize automatic execution.
+The [v0.3.84 release page](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.84) also contains versioned checksums, release notes, and the immutable machine-readable update manifest. [`releases/current.json`](releases/current.json) is the repository's human- and machine-readable release catalog; it does not authorize automatic execution.
 
 ## Start in a few minutes
 
@@ -27,7 +27,7 @@ The [v0.3.82 release page](https://github.com/rookepoole/RelaySociety-Releases/r
 2. Verify it in PowerShell:
 
    ```powershell
-   Get-FileHash .\Relay-Society-v0.3.82-windows-x64.zip -Algorithm SHA256
+   Get-FileHash .\Relay-Society-v0.3.84-windows-x64.zip -Algorithm SHA256
    ```
 
 3. Require the complete digest to match the Windows value above.
@@ -42,9 +42,9 @@ Windows can show a protection warning because the beta is unsigned. Only continu
 The normal desktop path requires an unlocked freedesktop Secret Service in the same user session, normally GNOME Keyring.
 
 ```sh
-sha256sum Relay-Society-v0.3.82-linux-x64.tar.gz
-tar -xzf Relay-Society-v0.3.82-linux-x64.tar.gz
-cd Relay-Society-v0.3.82-linux-x64
+sha256sum Relay-Society-v0.3.84-linux-x64.tar.gz
+tar -xzf Relay-Society-v0.3.84-linux-x64.tar.gz
+cd Relay-Society-v0.3.84-linux-x64
 ./Install\ for\ Current\ User.sh
 relay-society-control-room
 ```
@@ -103,21 +103,20 @@ Durable state lives outside the versioned application folder:
 
 The application folder is replaceable; the data directory and credential-service entry are not. Pair normal backups with a portable vault recovery package before moving machines or OS identities. Read [SECURITY.md](SECURITY.md) before exposing remote mode or using Relay for consequential work.
 
-## Updates use verified staging and manual activation
+## Updates use verified staging and user-confirmed activation
 
-v0.3.82 can read the exact beta manifest and stage the native archive after explicit unsigned-beta confirmation. Run the packaged **Check for Relay Society Update** helper or `relay-society check-update`. Staging verifies repository, tag, filename, target, length, and SHA-256, then stores an archive and receipt in a new version directory. It never extracts, executes, activates, stops Relay, opens data, changes links, or deletes the rollback package.
+v0.3.84 can read the exact beta manifest and stage the native archive after explicit unsigned-beta confirmation. Run the packaged **Check for Relay Society Update** helper or `relay-society check-update`. Staging verifies repository, tag, filename, target, length, and SHA-256, then stores an archive and receipt in a new version directory. The helper separately asks for `ACTIVATE vX` before it extracts into immutable version directories, creates a fresh verified backup for initialized data, and atomically selects the target package.
 
 Before every activation:
 
-1. Run `relay-society backup`.
-2. Run `relay-society verify-backup --from PATH`.
-3. Retain the matching portable vault recovery package.
-4. Stop Relay.
-5. Stage or download the new package into a new folder and verify its complete SHA-256.
-6. Extract and activate it manually, run `relay-society doctor`, and verify an existing receipt.
-7. Keep the prior application folder and pre-upgrade backup until the new version is exercised.
+1. Retain the matching portable vault recovery package.
+2. Stop Relay.
+3. Run **Check for Relay Society Update** and confirm unsigned staging.
+4. Review the staged version and type the exact `ACTIVATE vX` phrase.
+5. Launch normally, run `relay-society doctor`, and verify an existing receipt.
+6. Keep the retained prior package and fresh pre-activation backup until the new version is exercised.
 
-The exact public v0.3.81 Windows and Linux packages have now completed the first real updater-to-later-release transaction by staging and verifying their native v0.3.82 GitHub Release archives. Metadata and packages are still unsigned; automatic activation and data rollback are not implemented. See [Updates, rollback, and the release channel](docs/UPDATES.md) for the complete contract.
+The exact public v0.3.83 Windows and Linux packages have completed the real v0.3.84 transaction: public download, exact archive/package verification, fresh backup, immutable installation, atomic selection, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, and unchanged Relay data. Metadata and packages are still unsigned; automatic health rollback and data rollback are not implemented. See [Updates, rollback, and the release channel](docs/UPDATES.md) for the complete contract.
 
 ## Honest beta boundaries
 

@@ -2,9 +2,9 @@
 
 ## Update policy
 
-Relay Society beta activation remains manual and user-confirmed. v0.3.82 retains the read-only `check-update` command and verified, non-executing `stage-update --confirm-unsigned-beta` transaction for the exact native GitHub Release asset. It does not silently extract, execute, activate, stop Relay, open data, change links, or delete a rollback package.
+Relay Society beta activation is manual and user-confirmed. v0.3.84 retains the read-only `check-update` command and verified, non-executing `stage-update --confirm-unsigned-beta` transaction, then requires a separate exact `ACTIVATE vX` confirmation before it installs or selects a package.
 
-GitHub Releases is the canonical binary store. The mutable [`releases/current.json`](../releases/current.json) catalog helps humans and repository checks find the current tag. Every tag also carries an immutable version-specific update manifest. The exact v0.3.82 manifest is also committed at [`releases/v0.3.82-update-manifest.json`](../releases/v0.3.82-update-manifest.json), allowing v0.3.81's redirect-refusing checker to use a commit-pinned GitHub raw URL.
+GitHub Releases is the canonical binary store. The mutable [`releases/current.json`](../releases/current.json) catalog helps humans and repository checks find the current tag. Every tag also carries an immutable version-specific update manifest. The exact v0.3.84 manifest is committed at [`releases/v0.3.84-update-manifest.json`](../releases/v0.3.84-update-manifest.json), allowing a checker to use a commit-pinned, redirect-free GitHub raw URL.
 
 ## Before upgrading
 
@@ -20,19 +20,16 @@ The normal backup does not contain the Windows Credential Manager or Linux Secre
 
 Run the package's **Check for Relay Society Update** helper, or run `relay-society check-update`. The helper requires typing the exact target version before staging. The transaction restricts metadata and asset identities to the Relay Society GitHub repository, native target, immutable tag/filename, declared byte length, and SHA-256. It writes into a new no-overwrite version directory and retains a receipt.
 
-The exact public v0.3.81 Windows and Linux executables have completed the first real packaged-updater-to-newer-release transaction against v0.3.82: read-only check, native archive download, byte-length and SHA-256 verification, receipt publication, byte-stable replay, collision refusal, and an unchanged prior package. Metadata and packages remain unsigned; successful staging is not publisher-authenticated installation or activation.
+The exact public v0.3.83 Windows and Linux executables have completed the real transaction against v0.3.84: read-only check, native archive download, byte-length and SHA-256 verification, receipt publication, safe private extraction, complete package inventory verification, fresh backup, immutable installation, atomic active-record replacement, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, and unchanged data and prior-package bytes. Metadata and packages remain unsigned and are not publisher-authenticated.
 
-## Activate the new version manually
+## Activate the new version
 
-1. Open the new version's GitHub release page.
-2. Read its release notes and boundaries.
-3. Stage or download the package into a new folder.
-4. Verify the complete byte length and SHA-256 digest.
-5. Extract or install manually without overwriting the prior versioned application folder.
-6. Launch the new version against the existing data location.
-7. Run `relay-society doctor`.
-8. Verify at least one existing signed receipt.
-9. Exercise a non-consequential governed task before relying on consequential workflows.
+1. Stop Relay and open the new version's GitHub release notes.
+2. Run **Check for Relay Society Update** and confirm unsigned staging.
+3. Review the staged target, then type the exact `ACTIVATE vX` phrase.
+4. Relay re-verifies the archive and every package file, retains immutable current and target directories, and creates a fresh verified backup when data is initialized.
+5. Relay atomically replaces the small `active.json` selection record; normal launchers then verify and dispatch to that package.
+6. Run `relay-society doctor`, verify at least one existing receipt, and exercise a non-consequential governed task before relying on consequential workflows.
 
 SQLite migrations are numbered and transactional. A binary older than the current data schema refuses to open it.
 
@@ -40,7 +37,7 @@ The exact v0.3.71/schema-40 to v0.3.72/schema-41 adjacent migration and v0.3.72-
 
 ## Rollback
 
-If the new version has not upgraded the data schema, stop it and relaunch the preserved prior application folder.
+If the retained previous package uses the same data schema, stop Relay, run **Rollback Relay Society Update**, and type the exact displayed `ROLLBACK vX` phrase. Relay verifies both package directories and atomically changes the selection record. It does not silently restore or change Relay data.
 
 If the data schema changed, do not force an older binary to open newer data. Restore the verified pre-upgrade backup using the matching older binary and retain the newer data copy for investigation.
 
@@ -54,4 +51,4 @@ The current beta channel uses:
 - canonical asset URLs: immutable GitHub release assets;
 - package verification: exact SHA-256 and byte length.
 
-Future update work must add publisher-authenticated expiring/rollback-resistant metadata, user-confirmed extraction/activation, and automatic data rollback orchestration while preserving version/schema compatibility checks and fail-closed verification before any replacement runs.
+Future update work must add publisher-authenticated expiring/rollback-resistant metadata, health-based automatic package rollback, and explicit data rollback orchestration while preserving version/schema compatibility checks and fail-closed verification before any selected package runs.
