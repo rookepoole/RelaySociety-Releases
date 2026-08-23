@@ -9,6 +9,16 @@ This file records public release-channel and documentation changes. Product chan
 - Added a machine-readable current-release catalog and automated repository validation.
 - Added structured bug and feature-request templates.
 
+## v0.3.93 beta — 2026-08-23
+
+- Corrected release identity across Cargo, runtime, OpenAPI, Python SDK, TypeScript SDK, and Control Room without changing database schema 47 or the 107-operation public SDK surface.
+- Qualified clean-installed Python and TypeScript clients through all 107 supported operations on Windows x64 and native static Linux x64.
+- Qualified exact v0.3.92-to-v0.3.93 data, credential-custody, evidence, backup, and restore preservation on both active platforms.
+- Advanced publisher-authenticated TUF online roles to version 5 and completed the real public update, activation, health replay, and forced same-schema application-rollback transaction on both platforms.
+- Kept OS signing, reviewed source provenance, reproducibility/transparency, automatic data restore, and independent-machine qualification explicit as open gaps.
+
+[Release notes and downloads](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.93)
+
 ## v0.3.92 beta — 2026-08-23
 
 - Replaced the stage receipt's trusted Boolean with a self-contained TUF proof that activation reopens and verifies offline against the embedded root.

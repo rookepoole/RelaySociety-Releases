@@ -4,20 +4,20 @@
 
 Relay Society is a local-first runtime and Control Room for creating exact task contracts, granting bounded authority, running durable work, retaining evidence, and closing successful tasks with signed receipts.
 
-[Download the latest beta](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.92) · [Exact setup guide](docs/GETTING_STARTED.md) · [Capabilities](docs/CAPABILITIES.md) · [Security](SECURITY.md) · [Report a problem](https://github.com/rookepoole/RelaySociety-Releases/issues/new/choose)
+[Download the latest beta](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.93) · [Exact setup guide](docs/GETTING_STARTED.md) · [Capabilities](docs/CAPABILITIES.md) · [Security](SECURITY.md) · [Report a problem](https://github.com/rookepoole/RelaySociety-Releases/issues/new/choose)
 
 > [!WARNING]
-> Relay Society v0.3.92 is a **beta with publisher-authenticated TUF update metadata**, but its Windows and Linux archives are not yet OS code-signed. There is no accepted macOS build. Verify the complete SHA-256 digest before the first run; TUF authenticates later update metadata and archive hashes, but it is not Authenticode, distribution signing, or independently attested provenance.
+> Relay Society v0.3.93 is a **beta with publisher-authenticated TUF update metadata**, but its Windows and Linux archives are not yet OS code-signed. There is no accepted macOS build. Verify the complete SHA-256 digest before the first run; TUF authenticates later update metadata and archive hashes, but it is not Authenticode, distribution signing, or independently attested provenance.
 
-## Download v0.3.92 beta
+## Download v0.3.93 beta
 
 | Platform | Package | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| Windows 10/11 x64 | [Portable ZIP](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.92/Relay-Society-v0.3.92-windows-x64.zip) | 12,258,475 bytes | `a31ff0ed2bf2508eb5ead61b04713089a38e3f6489bec77dcea61ec550ca5dcf` |
-| Linux x64, static musl | [tar.gz](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.92/Relay-Society-v0.3.92-linux-x64.tar.gz) | 12,710,452 bytes | `086519dcb4e493bb0199bc23c5b561c92fac69d0ea94783f28edc3df29ebac60` |
+| Windows 10/11 x64 | [Portable ZIP](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.93/Relay-Society-v0.3.93-windows-x64.zip) | 12,258,401 bytes | `fd3def4647019b32c436cd74a1b063926b4c715c20e69a03b56f4a247d02ef88` |
+| Linux x64, static musl | [tar.gz](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.93/Relay-Society-v0.3.93-linux-x64.tar.gz) | 12,712,578 bytes | `14c7fb92ea48e27558b6e01ab6922b5d1e1ffe6a88030346ed90152790912fc9` |
 | macOS | Not available | — | Native qualification, signing, and notarization remain open |
 
-The [v0.3.92 release page](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.92) also contains versioned checksums, release notes, and the immutable machine-readable update manifest. [`releases/current.json`](releases/current.json) is the repository's human- and machine-readable release catalog; it does not authorize automatic execution.
+The [v0.3.93 release page](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.93) also contains checksums, release notes, and the immutable machine-readable update manifest. [`releases/current.json`](releases/current.json) is the repository's human- and machine-readable release catalog; it does not authorize automatic execution.
 
 ## Start in a few minutes
 
@@ -27,7 +27,7 @@ The [v0.3.92 release page](https://github.com/rookepoole/RelaySociety-Releases/r
 2. Verify it in PowerShell:
 
    ```powershell
-   Get-FileHash .\Relay-Society-v0.3.92-windows-x64.zip -Algorithm SHA256
+   Get-FileHash .\Relay-Society-v0.3.93-windows-x64.zip -Algorithm SHA256
    ```
 
 3. Require the complete digest to match the Windows value above.
@@ -42,9 +42,9 @@ Windows can show a protection warning because the archive is not Authenticode-si
 The normal desktop path requires an unlocked freedesktop Secret Service in the same user session, normally GNOME Keyring.
 
 ```sh
-sha256sum Relay-Society-v0.3.92-linux-x64.tar.gz
-tar -xzf Relay-Society-v0.3.92-linux-x64.tar.gz
-cd Relay-Society-v0.3.92-linux-x64
+sha256sum Relay-Society-v0.3.93-linux-x64.tar.gz
+tar -xzf Relay-Society-v0.3.93-linux-x64.tar.gz
+cd Relay-Society-v0.3.93-linux-x64
 ./Install\ for\ Current\ User.sh
 relay-society-control-room
 ```
@@ -105,7 +105,7 @@ The application folder is replaceable; the data directory and credential-service
 
 ## Updates use publisher-authenticated staging and user-confirmed activation
 
-v0.3.92 trusts an embedded TUF root, performs a real dual-signed root rotation, enforces role expiry and persistent rollback state, and stages only the archive whose length and SHA-256 match the signed `latest.json` target. The schema-3 stage receipt includes a self-contained proof of the exact root, timestamp, snapshot, targets, and signed manifest bytes, so activation re-verifies publisher authentication without trusting a cached Boolean. There is no unsigned-metadata bypass. The packaged **Check for Relay Society Update** helper separately asks for `ACTIVATE vX` before it extracts into immutable version directories, creates a fresh verified backup for initialized data, and atomically selects the target package.
+v0.3.93 trusts an embedded TUF root, performs a real dual-signed root rotation, enforces role expiry and persistent rollback state, and stages only the archive whose length and SHA-256 match the signed `latest.json` target. The schema-3 stage receipt includes a self-contained proof of the exact root, timestamp, snapshot, targets, and signed manifest bytes, so activation re-verifies publisher authentication without trusting a cached Boolean. There is no unsigned-metadata bypass. The packaged **Check for Relay Society Update** helper separately asks for `ACTIVATE vX` before it extracts into immutable version directories, creates a fresh verified backup for initialized data, and atomically selects the target package.
 
 Before every activation:
 
@@ -116,7 +116,7 @@ Before every activation:
 5. Relay runs the exact selected target's bounded, non-network `doctor --json` probe. A failed probe automatically reselects the verified same-schema prior package and the helper reports failure.
 6. Launch normally, run `relay-society doctor`, verify an existing receipt, and keep the retained prior package plus fresh pre-activation backup.
 
-The exact public v0.3.91 Windows and Linux packages completed the real v0.3.92 transaction through TUF role version 4: public archive download, exact offline proof re-verification, fresh backup, immutable installation, atomic selection, target-binary health, old-launcher dispatch, and byte-stable replay. A hostile initialized-data case forced target health to fail and proved automatic same-schema application rollback with both packages retained and every user-data byte unchanged. Platform package signing, automatic data restore, source provenance, reproducibility, and independent-machine evidence remain open. See [Updates, rollback, and the release channel](docs/UPDATES.md) for the complete contract.
+The exact public v0.3.92 Windows and Linux packages completed the real v0.3.93 transaction through TUF role version 5: public archive download, exact offline proof re-verification, fresh backup, immutable installation, atomic selection, target-binary health, old-launcher dispatch, and byte-stable replay. A hostile initialized-data case forced target health to fail and proved automatic same-schema application rollback with both packages retained and every user-data byte unchanged. v0.3.93 also makes Cargo, runtime, OpenAPI, Python SDK, TypeScript SDK, and Control Room release identity consistent while retaining schema 47 and the 107-operation SDK surface. Platform package signing, automatic data restore, source provenance, reproducibility, and independent-machine evidence remain open. See [Updates, rollback, and the release channel](docs/UPDATES.md) for the complete contract.
 
 ## Honest beta boundaries
 

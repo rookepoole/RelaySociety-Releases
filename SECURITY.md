@@ -6,8 +6,8 @@ Relay Society is currently a beta with publisher-authenticated TUF update metada
 
 | Version | Supported |
 | --- | --- |
-| 0.3.92 | Yes |
-| 0.3.91 | Bootstrap/rollback only; upgrade to the current beta |
+| 0.3.93 | Yes |
+| 0.3.92 | Bootstrap/rollback only; upgrade to the current beta |
 | Earlier betas | No; reproduce against the current beta first |
 
 ## Report a vulnerability privately
