@@ -2,9 +2,9 @@
 
 ## Update policy
 
-Relay Society beta activation is manual and user-confirmed. v0.3.86 uses an embedded TUF root for read-only `check-update` and verified, non-executing `stage-update`, then requires a separate exact `ACTIVATE vX` confirmation before it installs or selects a package. There is no unsigned-metadata bypass.
+Relay Society beta activation is manual and user-confirmed. v0.3.92 uses an embedded TUF root for read-only `check-update` and verified, non-executing `stage-update`, then requires a separate exact `ACTIVATE vX` confirmation before it installs or selects a package. There is no unsigned-metadata bypass.
 
-GitHub Releases is the canonical binary store. The mutable [`releases/current.json`](../releases/current.json) catalog helps humans and repository checks find the current tag. The exact v0.3.86 update target is committed at [`releases/v0.3.86-update-manifest.json`](../releases/v0.3.86-update-manifest.json) and is served through the fixed public TUF metadata/targets repository.
+GitHub Releases is the canonical binary store. The mutable [`releases/current.json`](../releases/current.json) catalog helps humans and repository checks find the current tag. The exact v0.3.92 update target is committed at [`releases/v0.3.92-update-manifest.json`](../releases/v0.3.92-update-manifest.json) and is served through the fixed public TUF metadata/targets repository.
 
 ## Before upgrading
 
@@ -20,7 +20,7 @@ The normal backup does not contain the Windows Credential Manager or Linux Secre
 
 Run the package's **Check for Relay Society Update** helper, or run `relay-society check-update`. The checker rotates from embedded root v1 to the current dual-signed root v2, verifies targets/snapshot/timestamp roles, enforces expiry, and persists trusted versions to reject rollback. The transaction restricts asset identities to the Relay Society GitHub repository, native target, immutable tag/filename, declared byte length, and SHA-256. It writes into a new no-overwrite version directory and retains an authenticated receipt.
 
-The exact public v0.3.85 Windows and Linux executables completed the real transaction against v0.3.86: TUF root rotation and publisher authentication, native archive download, byte-length and SHA-256 verification, receipt publication, safe private extraction, complete package inventory verification, fresh backup, immutable installation, atomic active-record replacement, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, no rollback mutation of the post-activation data state, and unchanged prior-package bytes. Exact v0.3.86 packages also reject correctly signed repositories whose timestamp role is expired.
+The exact public v0.3.91 Windows and Linux executables completed the real transaction against v0.3.92: TUF root rotation and publisher authentication through online role version 4, native archive download, byte-length and SHA-256 verification, a schema-3 receipt containing the exact offline TUF proof, safe private extraction, complete package inventory verification, fresh backup, immutable installation, atomic active-record replacement, exact target-binary health, old-launcher dispatch, and byte-stable replay. A hostile initialized-data transaction forced the target probe to fail and proved automatic same-schema application rollback, generation advance, retained packages, and byte-identical user data.
 
 ## Activate the new version
 
@@ -28,7 +28,8 @@ The exact public v0.3.85 Windows and Linux executables completed the real transa
 2. Run **Check for Relay Society Update** and require TUF authentication to pass.
 3. Review the staged target, then type the exact `ACTIVATE vX` phrase.
 4. Relay re-verifies the archive and every package file, retains immutable current and target directories, and creates a fresh verified backup when data is initialized.
-5. Relay atomically replaces the small `active.json` selection record; normal launchers then verify and dispatch to that package.
+5. Relay atomically replaces the small `active.json` selection record and runs the exact selected binary's bounded `doctor --json` against the real data directory while update locks remain held.
+6. A healthy target is retained. A failed, malformed, wrong-version, noisy, or timed-out probe atomically reselects the verified same-schema previous package and returns `health-rolled-back`; helpers treat that as target failure.
 6. Run `relay-society doctor`, verify at least one existing receipt, and exercise a non-consequential governed task before relying on consequential workflows.
 
 SQLite migrations are numbered and transactional. A binary older than the current data schema refuses to open it.
@@ -52,6 +53,8 @@ The current beta channel uses:
 - publisher authentication: TUF root v1 embedded, dual-signed rotation to root v2;
 - metadata lifetimes: root 366 days, targets 90 days, snapshot 30 days, timestamp 7 days;
 - rollback protection: persistent trusted metadata plus a per-datastore lock;
-- package verification: signed-target SHA-256 and byte length.
+- package verification: signed-target SHA-256 and byte length plus an offline exact-role proof in every activation receipt;
+- activation health: exact target binary, 30-second non-network diagnostic, bounded output, exact version/data-directory identity;
+- automatic rollback: application package only, same database schema only, no user-data restore.
 
-Future update work must add OS package signatures, provenance attestations, health-based automatic package rollback, and explicit data rollback orchestration while preserving version/schema compatibility checks and fail-closed verification before any selected package runs. TUF does not replace Authenticode/distribution signing, reproducibility, transparency, or health/data rollback.
+Future update work must add OS package signatures, provenance attestations, reproducible/transparent builds, explicit data-restore policy/orchestration, and independent-machine qualification while preserving version/schema compatibility checks and fail-closed verification before any selected package runs. TUF does not replace Authenticode/distribution signing or source provenance; application rollback never claims data rollback.
