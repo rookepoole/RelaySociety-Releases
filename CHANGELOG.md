@@ -9,6 +9,16 @@ This file records public release-channel and documentation changes. Product chan
 - Added a machine-readable current-release catalog and automated repository validation.
 - Added structured bug and feature-request templates.
 
+## v0.3.95 beta — 2026-08-23
+
+- Added guided, explicit post-use cross-schema recovery orchestration bound to the exact retained prior package and authenticated pre-activation backup.
+- Added a durable recovery journal, exact confirmation phrase, activation status fields, and interactive Windows/Linux recovery helpers.
+- Preserved ordinary restore's schema-downgrade refusal and same-schema package-only rollback.
+- Qualified exact v0.3.94-to-v0.3.95 publisher-authenticated same-schema activation, health, dispatch, replay, and byte-stable user data on Windows and static Linux.
+- Advanced TUF online roles to version 7 while keeping OS signing, provenance, reproducibility, the later real schema-pair recovery test, and independent-machine evidence explicit as open gaps.
+
+[Release notes and downloads](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.95)
+
 ## v0.3.94 beta — 2026-08-23
 
 - Added evidence-backed, administrator-issued, expiring, revocable profession certifications as an optional exact-assignee invitation condition without ambient authority or automatic work assignment.
