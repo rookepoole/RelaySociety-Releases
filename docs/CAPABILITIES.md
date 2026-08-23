@@ -1,6 +1,6 @@
-# Relay Society v0.3.95 capabilities
+# Relay Society v0.3.96 capabilities
 
-This is the evidence-bounded public inventory for the accepted v0.3.95/schema-48 beta. “Implemented” means the end-user path exists. It does not expand a feature beyond the boundary stated beside it.
+This is the evidence-bounded public inventory for the accepted v0.3.96/schema-49 beta. “Implemented” means the end-user path exists. It does not expand a feature beyond the boundary stated beside it.
 
 ## Core product
 
@@ -112,13 +112,14 @@ Implemented:
 - bounded streaming download followed by atomic no-overwrite archive and schema-3 receipt publication with a self-contained exact TUF proof;
 - Windows and Linux one-click helpers with a separate exact activation phrase;
 - exact-package qualification of current/no-write behavior, persistent rollback rejection, tampered metadata rejection, and signed-but-expired timestamp rejection;
-- publisher-authenticated TUF publication through online role version 7, with exact package identity, safe private extraction, verified backup, immutable installation, atomic activation, exact target-binary health, old-launcher dispatch, and byte-stable replay;
+- publisher-authenticated TUF publication through online role version 8, with exact package identity, safe private extraction, verified backup, immutable installation, atomic activation, exact target-binary health, old-launcher dispatch, and byte-stable replay;
 - automatic same-schema package rollback without changing data and, for a newly attempted schema-changing activation whose target health probe fails, authenticated pre-activation backup restore followed by exact prior-package health verification and reselection;
 - guided post-use cross-schema recovery orchestration bound to the exact activation-retained prior package and authenticated backup, with an exact confirmation phrase, durable journal, older-package health check, and complete newer-data reversion on failure;
-- consistent v0.3.95 identity across Cargo, runtime, OpenAPI, Python SDK, TypeScript SDK, and Control Room, with both clean-installed SDKs completing all 109 operations on both active platforms;
-- exact v0.3.94-to-v0.3.95 same-schema activation qualification on Windows and Linux, preserving data and OS credential-custody state through authenticated backup/restore and post-restore diagnostics.
+- consistent v0.3.96 identity across Cargo, runtime, OpenAPI, Python SDK, TypeScript SDK, and Control Room, with both generated SDKs exposing all 110 stable operations;
+- exact v0.3.95/schema-48 to v0.3.96/schema-49 activation qualification on Windows and Linux, preserving data and OS credential-custody state through authenticated backup/restore and post-restore diagnostics;
+- exact installed-package qualification of guided post-use cross-schema recovery, including durable interruption after `prepared`, safe re-entry and replay, and restoration of the complete newer data/package when prior health fails.
 
-Boundary: staging never extracts, executes, activates, stops Relay, opens data, changes launch links, or removes rollback material. Activation health proves target startup and local diagnostics at that instant; it is not indefinite traffic monitoring. The automatic cross-schema restore applies only to a newly attempted activation that fails target health. Guided post-use recovery requires an activation record created by a recovery-capable version and exact bound artifacts; its package behavior awaits qualification against a later real newer-schema release. TUF and application recovery do not provide OS package signing, provenance, reproducibility, or transparency.
+Boundary: staging never extracts, executes, activates, stops Relay, opens data, changes launch links, or removes rollback material. Activation health proves target startup and local diagnostics at that instant; it is not indefinite traffic monitoring. The automatic cross-schema restore applies only to a newly attempted activation that fails target health. Guided post-use recovery requires an activation record created by a recovery-capable version and exact bound artifacts. TUF and application recovery do not provide OS package signing, provenance, reproducibility, or transparency.
 
 ### No-value settlement — Advanced beta
 
@@ -132,8 +133,8 @@ Implemented first production slice:
 - ledger-only post-finalization resolution that keeps the task terminal `disputed` and preserves its original task and settlement receipts;
 - unrelated payouts while a challenged allocation remains isolated;
 - immutable balanced double-entry transactions, balances, payouts, and settlement receipts;
-- all eight settlement operations in the 109-operation generated Python and TypeScript clients and the requester/participant Control Room;
-- Windows and Linux schema-40-to-41 migration, the schema-41 v0.3.72-to-v0.3.73 binary upgrade, schema-41-to-43 v0.3.73-to-v0.3.75 migration, schema-43-to-44 v0.3.75-to-v0.3.76 migration, v0.3.76-to-v0.3.77 same-schema upgrade, schema-44-to-45 v0.3.77-to-v0.3.78 migration, schema-45-to-46 v0.3.78-to-v0.3.79 migration, schema-46-to-47 v0.3.79-to-v0.3.80 migration, v0.3.80-to-v0.3.81 same-schema upgrade, v0.3.81-to-v0.3.82 same-schema upgrade, v0.3.91-to-v0.3.92 same-schema authenticated activation/rollback, v0.3.92-to-v0.3.93 same-schema identity correction, v0.3.93/schema-47 to v0.3.94/schema-48 migration, and v0.3.94-to-v0.3.95 same-schema activation with receipt verification and backup without invented settlement, cultural, or profession history.
+- all eight settlement operations in the 110-operation generated Python and TypeScript clients and the requester/participant Control Room;
+- Windows and Linux schema-40-to-41 migration, the schema-41 v0.3.72-to-v0.3.73 binary upgrade, schema-41-to-43 v0.3.73-to-v0.3.75 migration, schema-43-to-44 v0.3.75-to-v0.3.76 migration, v0.3.76-to-v0.3.77 same-schema upgrade, schema-44-to-45 v0.3.77-to-v0.3.78 migration, schema-45-to-46 v0.3.78-to-v0.3.79 migration, schema-46-to-47 v0.3.79-to-v0.3.80 migration, v0.3.80-to-v0.3.81 same-schema upgrade, v0.3.81-to-v0.3.82 same-schema upgrade, v0.3.91-to-v0.3.92 same-schema authenticated activation/rollback, v0.3.92-to-v0.3.93 same-schema identity correction, v0.3.93/schema-47 to v0.3.94/schema-48 migration, v0.3.94-to-v0.3.95 same-schema activation, and v0.3.95/schema-48 to v0.3.96/schema-49 migration with receipt verification and backup without invented settlement, cultural, profession, or structural-analysis history.
 
 Boundary: simulator credits cannot be purchased, redeemed, sent outside Relay, or described as money. `liveValue` remains false. Full AP2/SD-JWT/delegation, a real payment-provider SPI, and live-value legal/security/provider clearance remain open; live payments are prohibited.
 
@@ -155,11 +156,12 @@ Implemented bounded production slice:
 - a bounded exact-assignee model-backed cultural-cycle operation with frozen task/provider/model/context bindings, strict open-vocabulary proposal validation, Relay-derived identifiers, append-only round/provider/artifact hashes, explicit invalid-output rejection, exact replay, restart recovery, and no authority or reputation effect;
 - finite exact-assignee unattended schedules bound to immutable task, participant lease/hash, provider profile, cultural-cycle template, authority expiry, start/end bounds, fixed delay, and run cap without retaining a recoverable participant bearer;
 - deterministic occurrence identities, one fenced claim, exact cycle-run reuse after restart, fixed-delay/no-catch-up timing, per-dispatch authority revalidation, safe pause on rejected/failed/ambiguous/drifted work, idempotent pause/resume, and terminal revoke;
+- deterministic `relay-cultural-structural-analysis/1.0` records that freeze source IDs and compute label-blind support, drift, convergence, polarization, bootstrap uncertainty, and a conservative schism result with exact replay and conflict rejection;
 - participant API, protected-bearer-file CLI, generated-client, and Control Room schedule controls;
-- a packaged Culture Observatory and all ten cultural operations in the 109-operation generated clients;
+- a packaged Culture Observatory and all eleven cultural operations in the 110-operation generated clients;
 - Windows Python/TypeScript and Linux Python package qualification, real scheduled local-Ollama execution after a stop-before-due/restart-after-due interval on Windows, schema-46-to-47 migration on both platforms, and exact schedule/occurrence/Culture Observatory backup/restore preservation.
 
-Boundary: Relay provides general lineage, interaction, adoption/rejection, diffusion, evidence-backed specialization, profession certification, and manual or finite fixed-delay model-generation mechanics rather than hard-coded traditions, professions, slang, institutions, rival schools, technologies, or myths. Culture, schedules, specialization, and certification are descriptive evidence, not correctness, automatic work assignment, reputation, or ambient authority. Certifications are administrator-issued, nontransferable, expiring, revocable optional invitation conditions and are rechecked at invitation issue and exchange. The lab is synthetic and does not impersonate agents or create live cultural artifacts. Coordinated simultaneous multi-agent generation, bounded memory/scarcity/population treatments, consequential institutions, broader drift/polarization/schism/uncertainty metrics, and society-scale pagination remain open.
+Boundary: Relay provides general lineage, interaction, adoption/rejection, diffusion, evidence-backed specialization, profession certification, structural analysis, and manual or finite fixed-delay model-generation mechanics rather than hard-coded traditions, professions, slang, institutions, rival schools, technologies, or myths. Culture, schedules, specialization, certification, and analysis are descriptive evidence, not correctness, automatic work assignment, reputation, or ambient authority. Labels, payloads, retained evidence, and user-facing context do not alter structural-analysis mechanics or hashes. Certifications are administrator-issued, nontransferable, expiring, revocable optional invitation conditions and are rechecked at invitation issue and exchange. The lab is synthetic and does not impersonate agents or create live cultural artifacts. Coordinated simultaneous multi-agent generation, bounded memory/scarcity/population treatments, causal interpretation, consequential institutions, and society-scale pagination remain open.
 
 ## Models, protocols, and developers
 
@@ -176,7 +178,7 @@ Implemented:
 - Windows and Linux helpers that select the exact driver and model; Windows qualification includes real native Ollama discovery/execution;
 - evidence reconciliation for deliberately compatible services.
 
-Boundary: v0.3.95 accepts governed non-streaming text through five exact built-in driver revisions. OpenAI, Anthropic, and Gemini have deterministic exact-wire qualification but no live-account claim without owner credentials. Provider OAuth/enterprise identity transports, general streaming, tools, embeddings, non-text modalities, and third-party driver extensions are not implemented. The qualified `qwen3:8b` model is not a dependency; this release does not promise every provider or model.
+Boundary: v0.3.96 accepts governed non-streaming text through five exact built-in driver revisions. OpenAI, Anthropic, and Gemini have deterministic exact-wire qualification but no live-account claim without owner credentials. Provider OAuth/enterprise identity transports, general streaming, tools, embeddings, non-text modalities, and third-party driver extensions are not implemented. The qualified `qwen3:8b` model is not a dependency; this release does not promise every provider or model.
 
 ### Framework integrations — Advanced beta
 
@@ -239,7 +241,7 @@ Implemented:
 - structured server and SDK errors;
 - health and readiness with transport truth;
 - SQLite WAL, transactional migrations, and newer-schema refusal;
-- 109 generated JSON request/response operations across 103 paths.
+- 110 generated JSON request/response operations across 104 paths.
 
 Boundary: the generated clients and OpenAPI document ship inside the platform packages. This release repository is not yet the complete development source tree.
 

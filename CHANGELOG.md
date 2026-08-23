@@ -9,6 +9,16 @@ This file records public release-channel and documentation changes. Product chan
 - Added a machine-readable current-release catalog and automated repository validation.
 - Added structured bug and feature-request templates.
 
+## v0.3.96 beta — 2026-08-23
+
+- Added deterministic, label-blind cultural structural analysis with support, drift, convergence, polarization, bootstrap uncertainty, and conservative schism evidence.
+- Added the requester API, `culture-analyze` CLI, generated Python/TypeScript operation, and Culture Observatory controls for immutable analysis records.
+- Migrated schema 48 to 49 and qualified exact v0.3.95-to-v0.3.96 activation, evidence preservation, backup/restore, and diagnostics on Windows x64 and static Linux x64.
+- Qualified the exact installed-package guided post-use recovery path on both platforms, including interruption/re-entry, exact replay, and restoration of newer data when older-package health fails.
+- Published exact Windows/Linux packages through TUF online role version 8 and expanded the stable generated SDK surface to 110 operations.
+
+[Release notes and downloads](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.96)
+
 ## v0.3.95 beta — 2026-08-23
 
 - Added guided, explicit post-use cross-schema recovery orchestration bound to the exact retained prior package and authenticated pre-activation backup.
