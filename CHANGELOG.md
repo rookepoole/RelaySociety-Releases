@@ -9,6 +9,17 @@ This file records public release-channel and documentation changes. Product chan
 - Added a machine-readable current-release catalog and automated repository validation.
 - Added structured bug and feature-request templates.
 
+## v0.3.94 beta — 2026-08-23
+
+- Added evidence-backed, administrator-issued, expiring, revocable profession certifications as an optional exact-assignee invitation condition without ambient authority or automatic work assignment.
+- Expanded the OpenAPI and clean-installed Python/TypeScript SDKs to 109 operations across both active platforms.
+- Qualified exact v0.3.93/schema-47 to v0.3.94/schema-48 migration, canonical evidence preservation, OS credential custody, authenticated backup/restore, and diagnostics on Windows x64 and static Linux x64.
+- Added authenticated pre-activation data restoration when a newly attempted schema-changing activation fails target health, followed by exact prior-package health verification and reselection.
+- Published TUF online role version 6; existing v0.3.93 users require one verified direct installation because its already-published updater intentionally refuses cross-schema activation.
+- Kept OS signing, reviewed source provenance, reproducibility/transparency, arbitrary post-use cross-schema rollback, and independent-machine qualification explicit as open gaps.
+
+[Release notes and downloads](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.94)
+
 ## v0.3.93 beta — 2026-08-23
 
 - Corrected release identity across Cargo, runtime, OpenAPI, Python SDK, TypeScript SDK, and Control Room without changing database schema 47 or the 107-operation public SDK surface.

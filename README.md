@@ -4,20 +4,20 @@
 
 Relay Society is a local-first runtime and Control Room for creating exact task contracts, granting bounded authority, running durable work, retaining evidence, and closing successful tasks with signed receipts.
 
-[Download the latest beta](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.93) · [Exact setup guide](docs/GETTING_STARTED.md) · [Capabilities](docs/CAPABILITIES.md) · [Security](SECURITY.md) · [Report a problem](https://github.com/rookepoole/RelaySociety-Releases/issues/new/choose)
+[Download the latest beta](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.94) · [Exact setup guide](docs/GETTING_STARTED.md) · [Capabilities](docs/CAPABILITIES.md) · [Security](SECURITY.md) · [Report a problem](https://github.com/rookepoole/RelaySociety-Releases/issues/new/choose)
 
 > [!WARNING]
-> Relay Society v0.3.93 is a **beta with publisher-authenticated TUF update metadata**, but its Windows and Linux archives are not yet OS code-signed. There is no accepted macOS build. Verify the complete SHA-256 digest before the first run; TUF authenticates later update metadata and archive hashes, but it is not Authenticode, distribution signing, or independently attested provenance.
+> Relay Society v0.3.94 is a **beta with publisher-authenticated TUF update metadata**, but its Windows and Linux archives are not yet OS code-signed. There is no accepted macOS build. Verify the complete SHA-256 digest before the first run; TUF authenticates later update metadata and archive hashes, but it is not Authenticode, distribution signing, or independently attested provenance.
 
-## Download v0.3.93 beta
+## Download v0.3.94 beta
 
 | Platform | Package | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| Windows 10/11 x64 | [Portable ZIP](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.93/Relay-Society-v0.3.93-windows-x64.zip) | 12,258,401 bytes | `fd3def4647019b32c436cd74a1b063926b4c715c20e69a03b56f4a247d02ef88` |
-| Linux x64, static musl | [tar.gz](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.93/Relay-Society-v0.3.93-linux-x64.tar.gz) | 12,712,578 bytes | `14c7fb92ea48e27558b6e01ab6922b5d1e1ffe6a88030346ed90152790912fc9` |
+| Windows 10/11 x64 | [Portable ZIP](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.94/Relay-Society-v0.3.94-windows-x64.zip) | 12,371,018 bytes | `a718168851cec3595aa8a335ccbd66c853ba07e2ab01b7cafc963fc7a4495f32` |
+| Linux x64, static musl | [tar.gz](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.94/Relay-Society-v0.3.94-linux-x64.tar.gz) | 12,852,944 bytes | `331a4d666d7838fb00430663e7a51c2e6e243edfdd1643c48186192967af18f5` |
 | macOS | Not available | — | Native qualification, signing, and notarization remain open |
 
-The [v0.3.93 release page](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.93) also contains checksums, release notes, and the immutable machine-readable update manifest. [`releases/current.json`](releases/current.json) is the repository's human- and machine-readable release catalog; it does not authorize automatic execution.
+The [v0.3.94 release page](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.94) also contains checksums, release notes, and the immutable machine-readable update manifest. [`releases/current.json`](releases/current.json) is the repository's human- and machine-readable release catalog; it does not authorize automatic execution.
 
 ## Start in a few minutes
 
@@ -27,7 +27,7 @@ The [v0.3.93 release page](https://github.com/rookepoole/RelaySociety-Releases/r
 2. Verify it in PowerShell:
 
    ```powershell
-   Get-FileHash .\Relay-Society-v0.3.93-windows-x64.zip -Algorithm SHA256
+   Get-FileHash .\Relay-Society-v0.3.94-windows-x64.zip -Algorithm SHA256
    ```
 
 3. Require the complete digest to match the Windows value above.
@@ -42,9 +42,9 @@ Windows can show a protection warning because the archive is not Authenticode-si
 The normal desktop path requires an unlocked freedesktop Secret Service in the same user session, normally GNOME Keyring.
 
 ```sh
-sha256sum Relay-Society-v0.3.93-linux-x64.tar.gz
-tar -xzf Relay-Society-v0.3.93-linux-x64.tar.gz
-cd Relay-Society-v0.3.93-linux-x64
+sha256sum Relay-Society-v0.3.94-linux-x64.tar.gz
+tar -xzf Relay-Society-v0.3.94-linux-x64.tar.gz
+cd Relay-Society-v0.3.94-linux-x64
 ./Install\ for\ Current\ User.sh
 relay-society-control-room
 ```
@@ -65,15 +65,16 @@ See [Getting started](docs/GETTING_STARTED.md) for the complete first-task, back
 - Runs the bounded no-value settlement slice with signed contribution quotes, exact simulator funding and holds, signed usage evidence, isolated disputes, unrelated payouts, and immutable double-entry receipts. Post-finalization resolution is ledger-only: a terminal `disputed` task and its original signed receipts are never rewritten into success.
 - Lets independently authenticated culture-only members and the assignee create arbitrary traditions, slang, technologies, myths, schools, professions, institutions, and other runtime-defined cultural artifacts through general lineage and behavior mechanics without granting task authority.
 - Automatically discovers eligible, label-blind specialization candidates from an agent's own adoption/practice history and two or more distinct signed successful tasks, then lets the administrator retain every missing candidate in one retry-safe action without selecting the evidence. Candidates grant no authority, reputation, profession certification, or work assignment.
+- Lets the administrator issue an expiring, revocable, nontransferable profession certification from currently eligible specialization evidence. A requester may bind it to the one-time invitation for the contract's exact assignee; Relay revalidates the exact subject and evidence at creation and exchange, and the condition grants no ambient authority or reputation.
 - Lets an exact active assignee run a bounded model-backed cultural cycle through a contract-authorized provider. Relay validates open-vocabulary proposals, derives every identifier, journals provider/model/request/response/artifact provenance, fails closed on invalid output, and preserves exact retry, restart, and backup/restore behavior without exposing credentials.
 - Lets that assignee create a finite unattended cultural-cycle schedule without Relay storing the participant bearer. Fixed-delay occurrences use fenced restart recovery, dispatch no catch-up burst after downtime, and pause safely on rejected, failed, ambiguous, expired, revoked, or drifted authority.
 - Runs a deterministic seeded Society Lab whose label-blind traces are exactly replayable and explicitly synthetic; lab outputs never impersonate agents, become live culture, or gain Relay authority.
 - Stores the master key in Windows Credential Manager or Linux Secret Service and keeps provider credentials sealed.
 - Provides transactional backup, verification, restore, portable recovery, and read-only diagnostics.
-- Ships a 107-operation versioned REST API, OpenAPI 3.1.1 contract, and deterministic Python and TypeScript clients.
+- Ships a 109-operation versioned REST API, OpenAPI 3.1.1 contract, and deterministic Python and TypeScript clients.
 - Includes bounded integration slices for MCP, A2A, signed webhooks, OpenAI-compatible providers, Ollama, and five agent frameworks.
 
-The packages contain the real schema-47 runtime and Control Room. They are not mock or demonstration-only bundles. Relay ships immutable native Ollama Chat, OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, and retained OpenAI-compatible Chat Completions drivers with bounded model discovery. The qualification model is not a runtime dependency. The accepted scope is governed non-streaming text through those exact driver revisions—not a promise that every provider, model, modality, or enterprise transport works. The full evidence-bounded capability inventory is in [CAPABILITIES.md](docs/CAPABILITIES.md).
+The packages contain the real schema-48 runtime and Control Room. They are not mock or demonstration-only bundles. Relay ships immutable native Ollama Chat, OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, and retained OpenAI-compatible Chat Completions drivers with bounded model discovery. The qualification model is not a runtime dependency. The accepted scope is governed non-streaming text through those exact driver revisions—not a promise that every provider, model, modality, or enterprise transport works. The full evidence-bounded capability inventory is in [CAPABILITIES.md](docs/CAPABILITIES.md).
 
 ## The governed task lifecycle
 
@@ -105,7 +106,7 @@ The application folder is replaceable; the data directory and credential-service
 
 ## Updates use publisher-authenticated staging and user-confirmed activation
 
-v0.3.93 trusts an embedded TUF root, performs a real dual-signed root rotation, enforces role expiry and persistent rollback state, and stages only the archive whose length and SHA-256 match the signed `latest.json` target. The schema-3 stage receipt includes a self-contained proof of the exact root, timestamp, snapshot, targets, and signed manifest bytes, so activation re-verifies publisher authentication without trusting a cached Boolean. There is no unsigned-metadata bypass. The packaged **Check for Relay Society Update** helper separately asks for `ACTIVATE vX` before it extracts into immutable version directories, creates a fresh verified backup for initialized data, and atomically selects the target package.
+v0.3.94 trusts an embedded TUF root, performs a real dual-signed root rotation, enforces role expiry and persistent rollback state, and stages only the archive whose length and SHA-256 match the signed `latest.json` target. The schema-3 stage receipt includes a self-contained proof of the exact root, timestamp, snapshot, targets, and signed manifest bytes, so activation re-verifies publisher authentication without trusting a cached Boolean. There is no unsigned-metadata bypass. The packaged **Check for Relay Society Update** helper separately asks for `ACTIVATE vX` before it extracts into immutable version directories, creates a fresh verified backup for initialized data, and atomically selects the target package.
 
 Before every activation:
 
@@ -113,10 +114,10 @@ Before every activation:
 2. Stop Relay.
 3. Run **Check for Relay Society Update** and require publisher-authenticated metadata to pass.
 4. Review the staged version and type the exact `ACTIVATE vX` phrase.
-5. Relay runs the exact selected target's bounded, non-network `doctor --json` probe. A failed probe automatically reselects the verified same-schema prior package and the helper reports failure.
+5. Relay runs the exact selected target's bounded, non-network `doctor --json` probe. A failed same-schema probe reselects the prior package without changing data. For a newly attempted schema change, v0.3.94 can restore the authenticated pre-activation backup, verify the prior package against it, and then reselect that package.
 6. Launch normally, run `relay-society doctor`, verify an existing receipt, and keep the retained prior package plus fresh pre-activation backup.
 
-The exact public v0.3.92 Windows and Linux packages completed the real v0.3.93 transaction through TUF role version 5: public archive download, exact offline proof re-verification, fresh backup, immutable installation, atomic selection, target-binary health, old-launcher dispatch, and byte-stable replay. A hostile initialized-data case forced target health to fail and proved automatic same-schema application rollback with both packages retained and every user-data byte unchanged. v0.3.93 also makes Cargo, runtime, OpenAPI, Python SDK, TypeScript SDK, and Control Room release identity consistent while retaining schema 47 and the 107-operation SDK surface. Platform package signing, automatic data restore, source provenance, reproducibility, and independent-machine evidence remain open. See [Updates, rollback, and the release channel](docs/UPDATES.md) for the complete contract.
+The exact v0.3.93 Windows and Linux packages migrate transactionally to v0.3.94/schema 48, preserve canonical task/evidence bytes and OS credential custody, verify authenticated backup/restore, and pass post-restore diagnostics. Both exact v0.3.94 packages then complete all 109 generated-client operations. The already-published v0.3.93 updater intentionally refuses cross-schema activation, so existing v0.3.93 users must make a verified backup and install v0.3.94 from this release once; v0.3.94 contains the new schema-changing failed-activation restore path for future releases. Platform package signing, arbitrary post-use cross-schema rollback, source provenance, reproducibility, and independent-machine evidence remain open. See [Updates, rollback, and the release channel](docs/UPDATES.md) for the complete contract.
 
 ## Honest beta boundaries
 

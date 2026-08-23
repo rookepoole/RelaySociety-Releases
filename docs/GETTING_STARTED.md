@@ -1,30 +1,30 @@
 # Relay Society beta: exact getting-started guide
 
-This guide applies to the accepted Relay Society v0.3.93/schema-47 Windows x64 and static-Linux x64 beta packages. Update metadata is publisher-authenticated with TUF; the archives are not yet OS code-signed. macOS has no accepted native artifact.
+This guide applies to the accepted Relay Society v0.3.94/schema-48 Windows x64 and static-Linux x64 beta packages. Update metadata is publisher-authenticated with TUF; the archives are not yet OS code-signed. macOS has no accepted native artifact.
 
 ## Download first
 
-Use only the assets attached to the [v0.3.93 GitHub release](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.93).
+Use only the assets attached to the [v0.3.94 GitHub release](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.94).
 
 | Platform | File | Required SHA-256 |
 | --- | --- | --- |
-| Windows x64 | `Relay-Society-v0.3.93-windows-x64.zip` | `fd3def4647019b32c436cd74a1b063926b4c715c20e69a03b56f4a247d02ef88` |
-| Linux x64 | `Relay-Society-v0.3.93-linux-x64.tar.gz` | `14c7fb92ea48e27558b6e01ab6922b5d1e1ffe6a88030346ed90152790912fc9` |
+| Windows x64 | `Relay-Society-v0.3.94-windows-x64.zip` | `a718168851cec3595aa8a335ccbd66c853ba07e2ab01b7cafc963fc7a4495f32` |
+| Linux x64 | `Relay-Society-v0.3.94-linux-x64.tar.gz` | `331a4d666d7838fb00430663e7a51c2e6e243edfdd1643c48186192967af18f5` |
 
 Do not run a package when the complete digest differs. See [Release integrity](RELEASE_INTEGRITY.md) for verification details and limitations.
 
 ## Windows x64
 
-1. Download `Relay-Society-v0.3.93-windows-x64.zip`.
+1. Download `Relay-Society-v0.3.94-windows-x64.zip`.
 2. Open PowerShell in the download directory and run:
 
    ```powershell
-   Get-FileHash .\Relay-Society-v0.3.93-windows-x64.zip -Algorithm SHA256
+   Get-FileHash .\Relay-Society-v0.3.94-windows-x64.zip -Algorithm SHA256
    ```
 
-3. Require the complete result to equal `76e8cd79767a3bddead1bb22c446bbbe8a3d4387fc6c7c077c315a24750ea4b2`.
+3. Require the complete result to equal `a718168851cec3595aa8a335ccbd66c853ba07e2ab01b7cafc963fc7a4495f32`.
 4. In File Explorer, right-click the ZIP and choose **Extract All**.
-5. Open the extracted `Relay-Society-v0.3.93-windows-x64` directory. Do not launch from inside the ZIP.
+5. Open the extracted `Relay-Society-v0.3.94-windows-x64` directory. Do not launch from inside the ZIP.
 6. Double-click **Launch Relay Society.cmd** and keep the console window open.
 7. The launcher opens the Control Room at `http://127.0.0.1:7411` and uses a one-use local sign-in code.
 8. Because this beta is unsigned, Windows can show a protection dialog. Verify the complete checksum first. If it matches, choose **More info → Run anyway**.
@@ -37,14 +37,14 @@ Runtime data remains outside the application directory at `%LOCALAPPDATA%\Relay 
 The normal desktop path requires a running, unlocked freedesktop Secret Service in the same user session, normally GNOME Keyring. Headless users must initialize the included Vault Transit path before first launch instead of weakening local key custody.
 
 ```sh
-sha256sum Relay-Society-v0.3.93-linux-x64.tar.gz
-tar -xzf Relay-Society-v0.3.93-linux-x64.tar.gz
-cd Relay-Society-v0.3.93-linux-x64
+sha256sum Relay-Society-v0.3.94-linux-x64.tar.gz
+tar -xzf Relay-Society-v0.3.94-linux-x64.tar.gz
+cd Relay-Society-v0.3.94-linux-x64
 ./Install\ for\ Current\ User.sh
 relay-society-control-room
 ```
 
-Require the complete archive checksum to equal `5b0f89ad3998e6fe7cd9a8d595a4aa2accbc87a685ed4da4fc9b941349578c5c`.
+Require the complete archive checksum to equal `331a4d666d7838fb00430663e7a51c2e6e243edfdd1643c48186192967af18f5`.
 
 The installer creates a versioned current-user installation, command links, desktop entry, and user-service definition. It does not start the service. Portable users can run `./Launch\ Relay\ Society.sh` from the extracted directory.
 
@@ -104,7 +104,18 @@ Council bearers prove distinct council-scoped authorization subjects, not one-hu
 7. After the same agent has adopted or practiced an item and completed at least two distinct signed successful tasks for one capability, inspect the automatically derived candidate. Choose **Discover from evidence** to retain every currently eligible missing candidate; an exact retry creates nothing.
 8. As the requester, run a bounded Society Lab experiment with explicit agent subjects, undirected topology, agent-authored candidates, seed, thresholds, and 1–2,000 rounds. Retain the returned simulation receipt.
 
-Culture and automatically discovered specializations are descriptive evidence, not authority or profession certification. A cultural item's name, popularity, or specialization candidate never changes policy, identity, task, council, reputation, federation, settlement, credential, work assignment, or execution powers. Society Lab output is synthetic, creates no live cultural item/event, impersonates no agent, and always declares `persistedArtifacts:false` and `authorityEffect:none`.
+Culture and automatically discovered specializations are descriptive evidence, not authority. A cultural item's name, popularity, or specialization candidate never changes policy, identity, task, council, reputation, federation, settlement, credential, work assignment, or execution powers. Society Lab output is synthetic, creates no live cultural item/event, impersonates no agent, and always declares `persistedArtifacts:false` and `authorityEffect:none`.
+
+## Require a profession certification for one assignee invitation
+
+1. Complete at least two distinct signed successful tasks for the same agent and capability, with qualifying adoption or practice evidence, then use **Discover from evidence**.
+2. As the local administrator, choose **Issue certification** for a currently eligible specialization and set its expiry. The generated profession name is descriptive and cannot be edited into authority.
+3. Create a task whose contract names that exact certified subject as assignee.
+4. When creating the assignee invitation, select the current certification as an optional condition.
+5. Relay rechecks the certification subject, specialization evidence, expiry, revocation, correction state, exact task, and assignee role both when the invitation is created and when it is exchanged.
+6. Revoking or expiring the certification blocks a pending exchange. It does not silently revoke an already exchanged task session; use the normal task/session revocation controls for that authority.
+
+The certification is nontransferable and grants no ambient task, provider, policy, council, settlement, identity, reputation, institution, or execution authority. Relay does not automatically choose the assignee.
 
 ## Connect a model and run a bounded cultural cycle
 
@@ -112,7 +123,7 @@ The easiest local path is Ollama. Install and start Ollama separately, download 
 
 For a remote service, run **Configure Authenticated Provider** and choose the exact built-in driver: OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, or OpenAI-compatible Chat Completions. Enter the exact HTTPS endpoint, model name, and credential, then use bounded model discovery or an exact manual model ID. Provider credentials stay sealed in Relay's OS-backed vault and are never given to the assignee or retained in cultural evidence. Add `provider:<provider-id>:chat` to the task's allowed tools before invitation and activation. The exact assignee can then invoke the generated client's `runCulturalCycle` operation for one to eight bounded rounds. Invalid or structurally incomplete model output is rejected without creating culture; exact retries replay the retained result.
 
-v0.3.93 retains five immutable non-streaming text driver revisions: native Ollama Chat, OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, and OpenAI-compatible Chat Completions. Windows package qualification includes real native Ollama execution; the three cloud drivers have exact deterministic wire tests but no live-account claim without owner-supplied credentials. Streaming, tools, embeddings, non-text modalities, enterprise transports, and external drivers remain separate work, so this release does not promise every model.
+v0.3.94 retains five immutable non-streaming text driver revisions: native Ollama Chat, OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, and OpenAI-compatible Chat Completions. Windows package qualification includes real native Ollama execution; the three cloud drivers have exact deterministic wire tests but no live-account claim without owner-supplied credentials. Streaming, tools, embeddings, non-text modalities, enterprise transports, and external drivers remain separate work, so this release does not promise every model.
 
 ## Schedule unattended cultural cycles
 
@@ -135,9 +146,11 @@ A normal backup does not contain the Windows Credential Manager or Linux Secret 
 
 ## Update safely
 
-Relay v0.3.93 provides publisher-authenticated TUF checks, verified non-executing staging, user-confirmed activation, target-binary health verification, and automatic same-schema application rollback. Open the package and run **Check for Relay Society Update**. Relay rotates from its embedded root v1 to root v2, enforces metadata expiry and persistent rollback protection, records the exact signed-role proof in its stage receipt, and has no unsigned-metadata bypass. The helper separately requires the exact `ACTIVATE vX` phrase.
+Relay v0.3.94 provides publisher-authenticated TUF checks, verified non-executing staging, user-confirmed activation, target-binary health verification, same-schema application rollback, and a pre-activation data restore path for a newly attempted schema change whose target health check fails. Open the package and run **Check for Relay Society Update**. Relay rotates from its embedded root v1 to root v2, enforces metadata expiry and persistent rollback protection, records the exact signed-role proof in its stage receipt, and has no unsigned-metadata bypass. The helper separately requires the exact `ACTIVATE vX` phrase.
 
-A successful stage stores only the exact archive and an authenticated schema-3 receipt containing a self-contained TUF proof. Activation reopens that proof, verifies every exact role/version/hash and the signed manifest, copies the current package, safely extracts the target into a second immutable directory, creates and verifies a fresh backup when data is initialized, and atomically selects the target. It then runs the exact target's bounded, non-network `doctor --json` against the real data directory. If that probe fails, Relay atomically reselects the verified same-schema prior package, retains both packages and the backup, does not alter user data, and reports `health-rolled-back` as a failed target activation.
+A successful stage stores only the exact archive and an authenticated schema-3 receipt containing a self-contained TUF proof. Activation reopens that proof, verifies every exact role/version/hash and the signed manifest, copies the current package, safely extracts the target into a second immutable directory, creates and verifies a fresh backup when data is initialized, and atomically selects the target. It then runs the exact target's bounded, non-network `doctor --json` against the real data directory. If the schema is unchanged and the probe fails, Relay reselects the prior package without changing data. If a newly attempted schema change fails, v0.3.94 restores the authenticated pre-activation backup, verifies the prior package against it, then reselects that package. Either path reports `health-rolled-back` as a failed target activation.
+
+The already-published v0.3.93 updater intentionally refuses cross-schema activation. Existing v0.3.93 users should create and verify a backup, retain portable vault recovery, stop Relay, then install the v0.3.94 package from this guide. The exact Windows and Linux packages were qualified for transactional schema-47 → schema-48 migration and post-upgrade backup/restore.
 
 1. Stop Relay.
 2. Run **Check for Relay Society Update** and require TUF authentication to pass.
@@ -166,4 +179,4 @@ To downgrade after a schema upgrade, restore the matching pre-upgrade backup rat
 - The default product is single-administrator and local-first, not multi-tenant identity infrastructure.
 - Same-user malware and hostile worker code are outside the security boundary.
 - External effects are not globally exactly once; ambiguous outcomes quarantine rather than silently repeat.
-- Native macOS, OS code-signed packages, provenance, reproducible distributions, automatic data restore, full public reputation, broader council governance modes, live-value settlement, full AP2/SD-JWT/delegation, a real payment provider, live-cloud provider qualification, external/enterprise model drivers, streaming/tools/non-text model capabilities, coordinated multi-agent cultural generation, profession certification or automatic work assignment, consequential institutions, and society-scale simulation remain open work.
+- Native macOS, OS code-signed packages, provenance, reproducible distributions, arbitrary post-use cross-schema rollback, full public reputation, broader council governance modes, live-value settlement, full AP2/SD-JWT/delegation, a real payment provider, live-cloud provider qualification, external/enterprise model drivers, streaming/tools/non-text model capabilities, coordinated multi-agent cultural generation, automatic profession-based assignee selection, consequential institutions, and society-scale simulation remain open work.
