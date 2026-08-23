@@ -1,0 +1,35 @@
+{
+  "schema": "relay.update-manifest/2",
+  "channel": "beta",
+  "version": "0.3.93",
+  "databaseSchema": 47,
+  "promotedOn": "2026-08-23",
+  "sourceRevision": "uncommitted-worktree",
+  "signed": true,
+  "canonicalRelease": "https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.93",
+  "updatePolicy": {
+    "mode": "manual-confirmed",
+    "automaticExecution": false,
+    "instructions": "/downloads"
+  },
+  "artifacts": [
+    {
+      "platform": "windows",
+      "arch": "x86_64",
+      "format": "zip",
+      "url": "https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.93/Relay-Society-v0.3.93-windows-x64.zip",
+      "bytes": 12258401,
+      "sha256": "fd3def4647019b32c436cd74a1b063926b4c715c20e69a03b56f4a247d02ef88",
+      "binarySha256": "f68493ae867b96da4e172c1230136f1c2ab8103d7e658f363133f361ae210a6c"
+    },
+    {
+      "platform": "linux",
+      "arch": "x86_64",
+      "format": "tar.gz",
+      "url": "https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.93/Relay-Society-v0.3.93-linux-x64.tar.gz",
+      "bytes": 12712578,
+      "sha256": "14c7fb92ea48e27558b6e01ab6922b5d1e1ffe6a88030346ed90152790912fc9",
+      "binarySha256": "53245f07fff261c237c58095368e335c16a9f9f4d75132b918b8d9aa9f51533c"
+    }
+  ]
+}

@@ -2,9 +2,9 @@
 
 ## Update policy
 
-Relay Society beta activation is manual and user-confirmed. v0.3.92 uses an embedded TUF root for read-only `check-update` and verified, non-executing `stage-update`, then requires a separate exact `ACTIVATE vX` confirmation before it installs or selects a package. There is no unsigned-metadata bypass.
+Relay Society beta activation is manual and user-confirmed. v0.3.93 uses an embedded TUF root for read-only `check-update` and verified, non-executing `stage-update`, then requires a separate exact `ACTIVATE vX` confirmation before it installs or selects a package. There is no unsigned-metadata bypass.
 
-GitHub Releases is the canonical binary store. The mutable [`releases/current.json`](../releases/current.json) catalog helps humans and repository checks find the current tag. The exact v0.3.92 update target is committed at [`releases/v0.3.92-update-manifest.json`](../releases/v0.3.92-update-manifest.json) and is served through the fixed public TUF metadata/targets repository.
+GitHub Releases is the canonical binary store. The mutable [`releases/current.json`](../releases/current.json) catalog helps humans and repository checks find the current tag. The exact v0.3.93 update target is committed at [`releases/v0.3.93-update-manifest.json`](../releases/v0.3.93-update-manifest.json) and is served through the fixed public TUF metadata/targets repository.
 
 ## Before upgrading
 
@@ -20,7 +20,7 @@ The normal backup does not contain the Windows Credential Manager or Linux Secre
 
 Run the package's **Check for Relay Society Update** helper, or run `relay-society check-update`. The checker rotates from embedded root v1 to the current dual-signed root v2, verifies targets/snapshot/timestamp roles, enforces expiry, and persists trusted versions to reject rollback. The transaction restricts asset identities to the Relay Society GitHub repository, native target, immutable tag/filename, declared byte length, and SHA-256. It writes into a new no-overwrite version directory and retains an authenticated receipt.
 
-The exact public v0.3.91 Windows and Linux executables completed the real transaction against v0.3.92: TUF root rotation and publisher authentication through online role version 4, native archive download, byte-length and SHA-256 verification, a schema-3 receipt containing the exact offline TUF proof, safe private extraction, complete package inventory verification, fresh backup, immutable installation, atomic active-record replacement, exact target-binary health, old-launcher dispatch, and byte-stable replay. A hostile initialized-data transaction forced the target probe to fail and proved automatic same-schema application rollback, generation advance, retained packages, and byte-identical user data.
+The exact public v0.3.92 Windows and Linux executables completed the real transaction against v0.3.93: publisher authentication through online role version 5, native GitHub archive download, byte-length and SHA-256 verification, a schema-3 receipt containing the exact offline TUF proof, safe private extraction, complete package inventory verification, fresh backup, immutable installation, atomic active-record replacement, exact target-binary health, old-launcher dispatch, and byte-stable replay. A hostile initialized-data transaction forced the target probe to fail and proved automatic same-schema application rollback, generation advance, retained packages, and byte-identical user data.
 
 ## Activate the new version
 
@@ -34,7 +34,7 @@ The exact public v0.3.91 Windows and Linux executables completed the real transa
 
 SQLite migrations are numbered and transactional. A binary older than the current data schema refuses to open it.
 
-The exact v0.3.71/schema-40 to v0.3.72/schema-41 adjacent migration and v0.3.72-to-v0.3.73 same-schema upgrade remain qualified. The exact v0.3.73/schema-41 to v0.3.75/schema-43 migration and v0.3.75/schema-43 to v0.3.76/schema-44 migration install the cultural schemas transactionally. The v0.3.76-to-v0.3.77 same-schema upgrade, v0.3.77/schema-44 to v0.3.78/schema-45 migration, v0.3.78/schema-45 to v0.3.79/schema-46 migration, v0.3.79/schema-46 to v0.3.80/schema-47 migration, v0.3.80-to-v0.3.81 same-schema upgrade, and v0.3.81-to-v0.3.82 same-schema upgrade are qualified on Windows Credential Manager and Linux Secret Service. These paths preserve canonical task, event, artifact, receipt, settlement, culture, specialization, provider, schedule, and credential-custody state, verify the prior receipt, and pass authenticated backup/restore plus post-restore diagnostics. This evidence does not replace the user's own backup.
+The exact v0.3.71/schema-40 to v0.3.72/schema-41 adjacent migration and v0.3.72-to-v0.3.73 same-schema upgrade remain qualified. The exact v0.3.73/schema-41 to v0.3.75/schema-43 migration and v0.3.75/schema-43 to v0.3.76/schema-44 migration install the cultural schemas transactionally. The v0.3.76-to-v0.3.77 same-schema upgrade, v0.3.77/schema-44 to v0.3.78/schema-45 migration, v0.3.78/schema-45 to v0.3.79/schema-46 migration, v0.3.79/schema-46 to v0.3.80/schema-47 migration, v0.3.80-to-v0.3.81 same-schema upgrade, v0.3.81-to-v0.3.82 same-schema upgrade, and v0.3.92-to-v0.3.93 same-schema correction are qualified on Windows Credential Manager and Linux Secret Service. These paths preserve canonical task, event, artifact, receipt, settlement, culture, specialization, provider, schedule, and credential-custody state, verify prior evidence, and pass authenticated backup/restore plus post-restore diagnostics. This evidence does not replace the user's own backup.
 
 ## Rollback
 
