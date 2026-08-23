@@ -1,6 +1,6 @@
-# Relay Society v0.3.94 capabilities
+# Relay Society v0.3.95 capabilities
 
-This is the evidence-bounded public inventory for the accepted v0.3.94/schema-48 beta. “Implemented” means the end-user path exists. It does not expand a feature beyond the boundary stated beside it.
+This is the evidence-bounded public inventory for the accepted v0.3.95/schema-48 beta. “Implemented” means the end-user path exists. It does not expand a feature beyond the boundary stated beside it.
 
 ## Core product
 
@@ -112,12 +112,13 @@ Implemented:
 - bounded streaming download followed by atomic no-overwrite archive and schema-3 receipt publication with a self-contained exact TUF proof;
 - Windows and Linux one-click helpers with a separate exact activation phrase;
 - exact-package qualification of current/no-write behavior, persistent rollback rejection, tampered metadata rejection, and signed-but-expired timestamp rejection;
-- publisher-authenticated TUF publication through online role version 6, with exact package identity, safe private extraction, verified backup, immutable installation, atomic activation, exact target-binary health, old-launcher dispatch, and byte-stable replay;
+- publisher-authenticated TUF publication through online role version 7, with exact package identity, safe private extraction, verified backup, immutable installation, atomic activation, exact target-binary health, old-launcher dispatch, and byte-stable replay;
 - automatic same-schema package rollback without changing data and, for a newly attempted schema-changing activation whose target health probe fails, authenticated pre-activation backup restore followed by exact prior-package health verification and reselection;
-- consistent v0.3.94 identity across Cargo, runtime, OpenAPI, Python SDK, TypeScript SDK, and Control Room, with both clean-installed SDKs completing all 109 operations on both active platforms;
-- exact v0.3.93/schema-47 to v0.3.94/schema-48 migration qualification on Windows and Linux, preserving canonical evidence, profession, and OS credential-custody state through authenticated backup/restore and post-restore diagnostics.
+- guided post-use cross-schema recovery orchestration bound to the exact activation-retained prior package and authenticated backup, with an exact confirmation phrase, durable journal, older-package health check, and complete newer-data reversion on failure;
+- consistent v0.3.95 identity across Cargo, runtime, OpenAPI, Python SDK, TypeScript SDK, and Control Room, with both clean-installed SDKs completing all 109 operations on both active platforms;
+- exact v0.3.94-to-v0.3.95 same-schema activation qualification on Windows and Linux, preserving data and OS credential-custody state through authenticated backup/restore and post-restore diagnostics.
 
-Boundary: staging never extracts, executes, activates, stops Relay, opens data, changes launch links, or removes rollback material. Activation health proves target startup and local diagnostics at that instant; it is not indefinite traffic monitoring. The automatic cross-schema restore applies only to a newly attempted activation that fails target health; arbitrary post-use cross-schema rollback remains manual. TUF and application rollback do not provide OS package signing, provenance, reproducibility, or transparency.
+Boundary: staging never extracts, executes, activates, stops Relay, opens data, changes launch links, or removes rollback material. Activation health proves target startup and local diagnostics at that instant; it is not indefinite traffic monitoring. The automatic cross-schema restore applies only to a newly attempted activation that fails target health. Guided post-use recovery requires an activation record created by a recovery-capable version and exact bound artifacts; its package behavior awaits qualification against a later real newer-schema release. TUF and application recovery do not provide OS package signing, provenance, reproducibility, or transparency.
 
 ### No-value settlement — Advanced beta
 
@@ -132,7 +133,7 @@ Implemented first production slice:
 - unrelated payouts while a challenged allocation remains isolated;
 - immutable balanced double-entry transactions, balances, payouts, and settlement receipts;
 - all eight settlement operations in the 109-operation generated Python and TypeScript clients and the requester/participant Control Room;
-- Windows and Linux schema-40-to-41 migration, the schema-41 v0.3.72-to-v0.3.73 binary upgrade, schema-41-to-43 v0.3.73-to-v0.3.75 migration, schema-43-to-44 v0.3.75-to-v0.3.76 migration, v0.3.76-to-v0.3.77 same-schema upgrade, schema-44-to-45 v0.3.77-to-v0.3.78 migration, schema-45-to-46 v0.3.78-to-v0.3.79 migration, schema-46-to-47 v0.3.79-to-v0.3.80 migration, v0.3.80-to-v0.3.81 same-schema upgrade, v0.3.81-to-v0.3.82 same-schema upgrade, v0.3.91-to-v0.3.92 same-schema authenticated activation/rollback, v0.3.92-to-v0.3.93 same-schema identity correction, and v0.3.93/schema-47 to v0.3.94/schema-48 migration with receipt verification and backup without invented settlement, cultural, or profession history.
+- Windows and Linux schema-40-to-41 migration, the schema-41 v0.3.72-to-v0.3.73 binary upgrade, schema-41-to-43 v0.3.73-to-v0.3.75 migration, schema-43-to-44 v0.3.75-to-v0.3.76 migration, v0.3.76-to-v0.3.77 same-schema upgrade, schema-44-to-45 v0.3.77-to-v0.3.78 migration, schema-45-to-46 v0.3.78-to-v0.3.79 migration, schema-46-to-47 v0.3.79-to-v0.3.80 migration, v0.3.80-to-v0.3.81 same-schema upgrade, v0.3.81-to-v0.3.82 same-schema upgrade, v0.3.91-to-v0.3.92 same-schema authenticated activation/rollback, v0.3.92-to-v0.3.93 same-schema identity correction, v0.3.93/schema-47 to v0.3.94/schema-48 migration, and v0.3.94-to-v0.3.95 same-schema activation with receipt verification and backup without invented settlement, cultural, or profession history.
 
 Boundary: simulator credits cannot be purchased, redeemed, sent outside Relay, or described as money. `liveValue` remains false. Full AP2/SD-JWT/delegation, a real payment-provider SPI, and live-value legal/security/provider clearance remain open; live payments are prohibited.
 
@@ -175,7 +176,7 @@ Implemented:
 - Windows and Linux helpers that select the exact driver and model; Windows qualification includes real native Ollama discovery/execution;
 - evidence reconciliation for deliberately compatible services.
 
-Boundary: v0.3.94 accepts governed non-streaming text through five exact built-in driver revisions. OpenAI, Anthropic, and Gemini have deterministic exact-wire qualification but no live-account claim without owner credentials. Provider OAuth/enterprise identity transports, general streaming, tools, embeddings, non-text modalities, and third-party driver extensions are not implemented. The qualified `qwen3:8b` model is not a dependency; this release does not promise every provider or model.
+Boundary: v0.3.95 accepts governed non-streaming text through five exact built-in driver revisions. OpenAI, Anthropic, and Gemini have deterministic exact-wire qualification but no live-account claim without owner credentials. Provider OAuth/enterprise identity transports, general streaming, tools, embeddings, non-text modalities, and third-party driver extensions are not implemented. The qualified `qwen3:8b` model is not a dependency; this release does not promise every provider or model.
 
 ### Framework integrations — Advanced beta
 
@@ -269,4 +270,4 @@ Boundary: narrow verified slices exist. Automatic enrollment, a complete remote-
 | G7 | Settlement | Partial; the bounded no-value simulator slice is accepted, while live-value settlement remains prohibited |
 | G8 | Society laboratory | Partial; shared culture, automatic descriptive specialization discovery, manual and finite unattended model cycles, and the deterministic diffusion lab are accepted on Windows and Linux |
 
-The next release-critical gaps are live-cloud qualification, a stable external/enterprise driver boundary, separately governed streaming/tools/non-text capabilities, source publication and repeatable CI provenance, OS-signed packages, operator-facing post-use cross-schema recovery, and independent-machine evidence. Native macOS remains deferred until after the Windows/Linux 1.0 path. Gate 8 additionally needs coordinated multi-agent cultural generation, automatic profession-based work assignment, consequential institutions, wider metrics/uncertainty, and society-scale observation.
+The next release-critical gaps are live-cloud qualification, a stable external/enterprise driver boundary, separately governed streaming/tools/non-text capabilities, source publication and repeatable CI provenance, OS-signed packages, exact package acceptance of guided recovery against the next real schema pair, and independent-machine evidence. Native macOS remains deferred until after the Windows/Linux 1.0 path. Gate 8 additionally needs coordinated multi-agent cultural generation, automatic profession-based work assignment, consequential institutions, wider metrics/uncertainty, and society-scale observation.
