@@ -9,6 +9,16 @@ This file records public release-channel and documentation changes. Product chan
 - Added a machine-readable current-release catalog and automated repository validation.
 - Added structured bug and feature-request templates.
 
+## v0.3.92 beta — 2026-08-23
+
+- Replaced the stage receipt's trusted Boolean with a self-contained TUF proof that activation reopens and verifies offline against the embedded root.
+- Added bounded health evaluation of the exact selected target binary after atomic activation.
+- Added automatic same-schema application rollback on failed target health without restoring or modifying user data.
+- Qualified the exact public v0.3.91-to-v0.3.92 transaction on Windows x64 and static Linux x64, including forced health failure, rollback generation advance, retained packages, and byte-identical user data.
+- Kept OS signing, source provenance, reproducibility/transparency, automatic data restore, and independent-machine qualification explicit as open gaps.
+
+[Release notes and downloads](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.92)
+
 ## v0.3.86 beta — 2026-08-22
 
 - Added publisher-authenticated TUF update metadata with an embedded root v1 and a real dual-signed rotation to root v2.

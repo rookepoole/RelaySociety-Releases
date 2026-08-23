@@ -4,20 +4,20 @@
 
 Relay Society is a local-first runtime and Control Room for creating exact task contracts, granting bounded authority, running durable work, retaining evidence, and closing successful tasks with signed receipts.
 
-[Download the latest beta](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.86) · [Exact setup guide](docs/GETTING_STARTED.md) · [Capabilities](docs/CAPABILITIES.md) · [Security](SECURITY.md) · [Report a problem](https://github.com/rookepoole/RelaySociety-Releases/issues/new/choose)
+[Download the latest beta](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.92) · [Exact setup guide](docs/GETTING_STARTED.md) · [Capabilities](docs/CAPABILITIES.md) · [Security](SECURITY.md) · [Report a problem](https://github.com/rookepoole/RelaySociety-Releases/issues/new/choose)
 
 > [!WARNING]
-> Relay Society v0.3.86 is a **beta with publisher-authenticated TUF update metadata**, but its Windows and Linux archives are not yet OS code-signed. There is no accepted macOS build. Verify the complete SHA-256 digest before the first run; TUF authenticates later update metadata and archive hashes, but it is not Authenticode, distribution signing, or independently attested provenance.
+> Relay Society v0.3.92 is a **beta with publisher-authenticated TUF update metadata**, but its Windows and Linux archives are not yet OS code-signed. There is no accepted macOS build. Verify the complete SHA-256 digest before the first run; TUF authenticates later update metadata and archive hashes, but it is not Authenticode, distribution signing, or independently attested provenance.
 
-## Download v0.3.86 beta
+## Download v0.3.92 beta
 
 | Platform | Package | Size | SHA-256 |
 | --- | --- | ---: | --- |
-| Windows 10/11 x64 | [Portable ZIP](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.86/Relay-Society-v0.3.86-windows-x64.zip) | 12,226,875 bytes | `4dff99d77de5ebfc7c4e6251b205564e6c556e1ff272a5a9c9152e8eb870e02d` |
-| Linux x64, static musl | [tar.gz](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.86/Relay-Society-v0.3.86-linux-x64.tar.gz) | 12,696,686 bytes | `89096dd225218d1a92c6928015903d2ed002cf283bfcf9800e5f670c3832ccfe` |
+| Windows 10/11 x64 | [Portable ZIP](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.92/Relay-Society-v0.3.92-windows-x64.zip) | 12,258,475 bytes | `a31ff0ed2bf2508eb5ead61b04713089a38e3f6489bec77dcea61ec550ca5dcf` |
+| Linux x64, static musl | [tar.gz](https://github.com/rookepoole/RelaySociety-Releases/releases/download/v0.3.92/Relay-Society-v0.3.92-linux-x64.tar.gz) | 12,710,452 bytes | `086519dcb4e493bb0199bc23c5b561c92fac69d0ea94783f28edc3df29ebac60` |
 | macOS | Not available | — | Native qualification, signing, and notarization remain open |
 
-The [v0.3.86 release page](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.86) also contains versioned checksums, release notes, and the immutable machine-readable update manifest. [`releases/current.json`](releases/current.json) is the repository's human- and machine-readable release catalog; it does not authorize automatic execution.
+The [v0.3.92 release page](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.92) also contains versioned checksums, release notes, and the immutable machine-readable update manifest. [`releases/current.json`](releases/current.json) is the repository's human- and machine-readable release catalog; it does not authorize automatic execution.
 
 ## Start in a few minutes
 
@@ -27,7 +27,7 @@ The [v0.3.86 release page](https://github.com/rookepoole/RelaySociety-Releases/r
 2. Verify it in PowerShell:
 
    ```powershell
-   Get-FileHash .\Relay-Society-v0.3.86-windows-x64.zip -Algorithm SHA256
+   Get-FileHash .\Relay-Society-v0.3.92-windows-x64.zip -Algorithm SHA256
    ```
 
 3. Require the complete digest to match the Windows value above.
@@ -42,9 +42,9 @@ Windows can show a protection warning because the archive is not Authenticode-si
 The normal desktop path requires an unlocked freedesktop Secret Service in the same user session, normally GNOME Keyring.
 
 ```sh
-sha256sum Relay-Society-v0.3.86-linux-x64.tar.gz
-tar -xzf Relay-Society-v0.3.86-linux-x64.tar.gz
-cd Relay-Society-v0.3.86-linux-x64
+sha256sum Relay-Society-v0.3.92-linux-x64.tar.gz
+tar -xzf Relay-Society-v0.3.92-linux-x64.tar.gz
+cd Relay-Society-v0.3.92-linux-x64
 ./Install\ for\ Current\ User.sh
 relay-society-control-room
 ```
@@ -105,7 +105,7 @@ The application folder is replaceable; the data directory and credential-service
 
 ## Updates use publisher-authenticated staging and user-confirmed activation
 
-v0.3.86 trusts an embedded TUF root, performs a real dual-signed root rotation, enforces role expiry and persistent rollback state, and stages only the archive whose length and SHA-256 match the signed `latest.json` target. There is no unsigned-metadata bypass. The packaged **Check for Relay Society Update** helper separately asks for `ACTIVATE vX` before it extracts into immutable version directories, creates a fresh verified backup for initialized data, and atomically selects the target package.
+v0.3.92 trusts an embedded TUF root, performs a real dual-signed root rotation, enforces role expiry and persistent rollback state, and stages only the archive whose length and SHA-256 match the signed `latest.json` target. The schema-3 stage receipt includes a self-contained proof of the exact root, timestamp, snapshot, targets, and signed manifest bytes, so activation re-verifies publisher authentication without trusting a cached Boolean. There is no unsigned-metadata bypass. The packaged **Check for Relay Society Update** helper separately asks for `ACTIVATE vX` before it extracts into immutable version directories, creates a fresh verified backup for initialized data, and atomically selects the target package.
 
 Before every activation:
 
@@ -113,10 +113,10 @@ Before every activation:
 2. Stop Relay.
 3. Run **Check for Relay Society Update** and require publisher-authenticated metadata to pass.
 4. Review the staged version and type the exact `ACTIVATE vX` phrase.
-5. Launch normally, run `relay-society doctor`, and verify an existing receipt.
-6. Keep the retained prior package and fresh pre-activation backup until the new version is exercised.
+5. Relay runs the exact selected target's bounded, non-network `doctor --json` probe. A failed probe automatically reselects the verified same-schema prior package and the helper reports failure.
+6. Launch normally, run `relay-society doctor`, verify an existing receipt, and keep the retained prior package plus fresh pre-activation backup.
 
-The exact public v0.3.85 Windows and Linux packages completed the real v0.3.86 transaction: publisher-authenticated discovery through TUF root v2, public archive download, exact archive/package verification, fresh backup, immutable installation, atomic selection, old-launcher dispatch, byte-stable replay, explicit same-schema rollback, and no rollback mutation of the post-activation data state. Exact v0.3.86 packages also reject authentically signed but expired timestamp metadata. Platform package signing, automatic health rollback, and data rollback remain open. See [Updates, rollback, and the release channel](docs/UPDATES.md) for the complete contract.
+The exact public v0.3.91 Windows and Linux packages completed the real v0.3.92 transaction through TUF role version 4: public archive download, exact offline proof re-verification, fresh backup, immutable installation, atomic selection, target-binary health, old-launcher dispatch, and byte-stable replay. A hostile initialized-data case forced target health to fail and proved automatic same-schema application rollback with both packages retained and every user-data byte unchanged. Platform package signing, automatic data restore, source provenance, reproducibility, and independent-machine evidence remain open. See [Updates, rollback, and the release channel](docs/UPDATES.md) for the complete contract.
 
 ## Honest beta boundaries
 
