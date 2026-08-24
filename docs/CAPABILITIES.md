@@ -1,6 +1,6 @@
-# Relay Society v0.3.96 capabilities
+# Relay Society v0.4.1 capabilities
 
-This is the evidence-bounded public inventory for the accepted v0.3.96/schema-49 beta. “Implemented” means the end-user path exists. It does not expand a feature beyond the boundary stated beside it.
+This is the evidence-bounded public inventory for the accepted v0.4.1/schema-49 beta. “Implemented” means the end-user path exists. It does not expand a feature beyond the boundary stated beside it.
 
 ## Core product
 
@@ -112,10 +112,10 @@ Implemented:
 - bounded streaming download followed by atomic no-overwrite archive and schema-3 receipt publication with a self-contained exact TUF proof;
 - Windows and Linux one-click helpers with a separate exact activation phrase;
 - exact-package qualification of current/no-write behavior, persistent rollback rejection, tampered metadata rejection, and signed-but-expired timestamp rejection;
-- publisher-authenticated TUF publication through online role version 8, with exact package identity, safe private extraction, verified backup, immutable installation, atomic activation, exact target-binary health, old-launcher dispatch, and byte-stable replay;
+- publisher-authenticated TUF publication through online role version 9, with exact package identity, safe private extraction, verified backup, immutable installation, atomic activation, exact target-binary health, old-launcher dispatch, and byte-stable replay;
 - automatic same-schema package rollback without changing data and, for a newly attempted schema-changing activation whose target health probe fails, authenticated pre-activation backup restore followed by exact prior-package health verification and reselection;
 - guided post-use cross-schema recovery orchestration bound to the exact activation-retained prior package and authenticated backup, with an exact confirmation phrase, durable journal, older-package health check, and complete newer-data reversion on failure;
-- consistent v0.3.96 identity across Cargo, runtime, OpenAPI, Python SDK, TypeScript SDK, and Control Room, with both generated SDKs exposing all 110 stable operations;
+- consistent v0.4.1 identity across Cargo, runtime, OpenAPI, Python SDK, TypeScript SDK, and Control Room, with both generated SDKs exposing all 110 stable operations;
 - exact v0.3.95/schema-48 to v0.3.96/schema-49 activation qualification on Windows and Linux, preserving data and OS credential-custody state through authenticated backup/restore and post-restore diagnostics;
 - exact installed-package qualification of guided post-use cross-schema recovery, including durable interruption after `prepared`, safe re-entry and replay, and restoration of the complete newer data/package when prior health fails.
 
@@ -178,7 +178,7 @@ Implemented:
 - Windows and Linux helpers that select the exact driver and model; Windows qualification includes real native Ollama discovery/execution;
 - evidence reconciliation for deliberately compatible services.
 
-Boundary: v0.3.96 accepts governed non-streaming text through five exact built-in driver revisions. OpenAI, Anthropic, and Gemini have deterministic exact-wire qualification but no live-account claim without owner credentials. Provider OAuth/enterprise identity transports, general streaming, tools, embeddings, non-text modalities, and third-party driver extensions are not implemented. The qualified `qwen3:8b` model is not a dependency; this release does not promise every provider or model.
+Boundary: v0.4.1 accepts governed non-streaming text through five exact built-in driver revisions. OpenAI, Anthropic, and Gemini have deterministic exact-wire qualification but no live-account claim without owner credentials. Provider OAuth/enterprise identity transports, general streaming, tools, embeddings, non-text modalities, and third-party driver extensions are not implemented. The qualified `qwen3:8b` model is not a dependency; this release does not promise every provider or model.
 
 ### Framework integrations — Advanced beta
 
@@ -202,9 +202,13 @@ Implemented:
 - contract-governed `mcp-run` adapter;
 - exact endpoint, subject, tool, and argument binding;
 - restart-safe multi-round-trip human approval;
-- an experimental durable MCP approval child task.
+- an experimental durable MCP approval child task;
+- an owner-checked `relay://tasks/{taskId}` template returning canonical durable task JSON;
+- a bounded, explicitly non-authoritative `relay.task.review` prompt with a linked task resource;
+- private one-second resource cache hints and a verified official-client cache hit;
+- stateless traversal across two independently constructed round-robin Relay gateway backends.
 
-Boundary: the listed core paths pass official Python and TypeScript peer conformance; this is not a claim about every optional MCP feature.
+Boundary: the exact v0.4.1 Windows package passes the official TypeScript MCP 2.0 client and the exact static-Linux package passes the official Python MCP 2.0 client. Resources remain participant-owner checked, prompts grant no authority, and this is not a claim about every client or optional MCP feature.
 
 ### Agent2Agent — Advanced beta
 

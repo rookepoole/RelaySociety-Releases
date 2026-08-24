@@ -1,30 +1,30 @@
 # Relay Society beta: exact getting-started guide
 
-This guide applies to the accepted Relay Society v0.3.96/schema-49 Windows x64 and static-Linux x64 beta packages. Update metadata is publisher-authenticated with TUF; the archives are not yet OS code-signed. macOS has no accepted native artifact.
+This guide applies to the accepted Relay Society v0.4.1/schema-49 Windows x64 and static-Linux x64 beta packages. Update metadata is publisher-authenticated with TUF; the archives are not yet OS code-signed. macOS has no accepted native artifact.
 
 ## Download first
 
-Use only the assets attached to the [v0.3.96 GitHub release](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.3.96).
+Use only the assets attached to the [v0.4.1 GitHub release](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.4.1).
 
 | Platform | File | Required SHA-256 |
 | --- | --- | --- |
-| Windows x64 | `Relay-Society-v0.3.96-windows-x64.zip` | `f70f02a4db7083ec4df18cc57785cdd892d9160372f5eec13fc1514141730f98` |
-| Linux x64 | `Relay-Society-v0.3.96-linux-x64.tar.gz` | `ecad84d02b777b46ea2686ddca3201b23fee0bf660620d0e7486ec4f5a2c36be` |
+| Windows x64 | `Relay-Society-v0.4.1-windows-x64.zip` | `c26e2e637b558fe40a980d4413b55a7968a84c7f68e9cfecb0605d08824bfe3b` |
+| Linux x64 | `Relay-Society-v0.4.1-linux-x64.tar.gz` | `16114517af1b540772e81e8cb20f307dfb5a197f65f803801df0ac1f85e5b3a2` |
 
 Do not run a package when the complete digest differs. See [Release integrity](RELEASE_INTEGRITY.md) for verification details and limitations.
 
 ## Windows x64
 
-1. Download `Relay-Society-v0.3.96-windows-x64.zip`.
+1. Download `Relay-Society-v0.4.1-windows-x64.zip`.
 2. Open PowerShell in the download directory and run:
 
    ```powershell
-   Get-FileHash .\Relay-Society-v0.3.96-windows-x64.zip -Algorithm SHA256
+   Get-FileHash .\Relay-Society-v0.4.1-windows-x64.zip -Algorithm SHA256
    ```
 
-3. Require the complete result to equal `826fb1505f9b9ca135bab60b7ef1029035699d3f4f2bcd8fbcc72251b0f3686a`.
+3. Require the complete result to equal `c26e2e637b558fe40a980d4413b55a7968a84c7f68e9cfecb0605d08824bfe3b`.
 4. In File Explorer, right-click the ZIP and choose **Extract All**.
-5. Open the extracted `Relay-Society-v0.3.96-windows-x64` directory. Do not launch from inside the ZIP.
+5. Open the extracted `Relay-Society-v0.4.1-windows-x64` directory. Do not launch from inside the ZIP.
 6. Double-click **Launch Relay Society.cmd** and keep the console window open.
 7. The launcher opens the Control Room at `http://127.0.0.1:7411` and uses a one-use local sign-in code.
 8. Because this beta is unsigned, Windows can show a protection dialog. Verify the complete checksum first. If it matches, choose **More info → Run anyway**.
@@ -37,14 +37,14 @@ Runtime data remains outside the application directory at `%LOCALAPPDATA%\Relay 
 The normal desktop path requires a running, unlocked freedesktop Secret Service in the same user session, normally GNOME Keyring. Headless users must initialize the included Vault Transit path before first launch instead of weakening local key custody.
 
 ```sh
-sha256sum Relay-Society-v0.3.96-linux-x64.tar.gz
-tar -xzf Relay-Society-v0.3.96-linux-x64.tar.gz
-cd Relay-Society-v0.3.96-linux-x64
+sha256sum Relay-Society-v0.4.1-linux-x64.tar.gz
+tar -xzf Relay-Society-v0.4.1-linux-x64.tar.gz
+cd Relay-Society-v0.4.1-linux-x64
 ./Install\ for\ Current\ User.sh
 relay-society-control-room
 ```
 
-Require the complete archive checksum to equal `75b807c63eaaf6015baf1d085f868c5ba25bbfba9dde4f2a5769040a348db8f9`.
+Require the complete archive checksum to equal `16114517af1b540772e81e8cb20f307dfb5a197f65f803801df0ac1f85e5b3a2`.
 
 The installer creates a versioned current-user installation, command links, desktop entry, and user-service definition. It does not start the service. Portable users can run `./Launch\ Relay\ Society.sh` from the extracted directory.
 
@@ -123,7 +123,17 @@ The easiest local path is Ollama. Install and start Ollama separately, download 
 
 For a remote service, run **Configure Authenticated Provider** and choose the exact built-in driver: OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, or OpenAI-compatible Chat Completions. Enter the exact HTTPS endpoint, model name, and credential, then use bounded model discovery or an exact manual model ID. Provider credentials stay sealed in Relay's OS-backed vault and are never given to the assignee or retained in cultural evidence. Add `provider:<provider-id>:chat` to the task's allowed tools before invitation and activation. The exact assignee can then invoke the generated client's `runCulturalCycle` operation for one to eight bounded rounds. Invalid or structurally incomplete model output is rejected without creating culture; exact retries replay the retained result.
 
-v0.3.96 retains five immutable non-streaming text driver revisions: native Ollama Chat, OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, and OpenAI-compatible Chat Completions. Windows package qualification includes real native Ollama execution; the three cloud drivers have exact deterministic wire tests but no live-account claim without owner-supplied credentials. Streaming, tools, embeddings, non-text modalities, enterprise transports, and external drivers remain separate work, so this release does not promise every model.
+v0.4.1 retains five immutable non-streaming text driver revisions: native Ollama Chat, OpenAI Responses, Anthropic Messages, Gemini Interactions v1beta, and OpenAI-compatible Chat Completions. Windows package qualification includes real native Ollama execution; the three cloud drivers have exact deterministic wire tests but no live-account claim without owner-supplied credentials. Streaming, tools, embeddings, non-text modalities, enterprise transports, and external drivers remain separate work, so this release does not promise every model.
+
+## Connect an MCP 2.0 agent without choosing its model
+
+1. Start Relay, create and activate a normal governed task, and obtain that task participant's bearer through the invitation flow.
+2. Configure the agent's MCP 2026-07-28 Streamable HTTP client for `http://127.0.0.1:7411/mcp`.
+3. Send the participant bearer as `Authorization: Bearer …`. Never substitute the local administrator credential.
+4. List resources and prompts. v0.4.1 advertises `relay://tasks/{taskId}` and `relay.task.review`.
+5. Read only a task owned by the participant, or request the review prompt with required `taskId` and optional bounded `focus`.
+
+The task resource returns canonical durable JSON with private one-second cache hints. The review prompt can help an agent inspect a task but cannot approve, authorize, execute, attest to, or mutate it. This endpoint is model-neutral: an MCP-capable client can use its own model while Relay enforces the same task contract. Exact-package evidence covers the official TypeScript MCP 2.0 client on Windows and official Python MCP 2.0 client on static Linux; the Linux client also traverses both independently constructed backends in a two-gateway pool. Other clients, broader protocol options, providers, streaming, tools, embeddings, and media modalities still need their own qualification.
 
 ## Schedule unattended cultural cycles
 
@@ -146,11 +156,11 @@ A normal backup does not contain the Windows Credential Manager or Linux Secret 
 
 ## Update safely
 
-Relay v0.3.96 provides publisher-authenticated TUF checks, verified non-executing staging, user-confirmed activation, target-binary health verification, same-schema application rollback, failed-activation data restore, and guided post-use cross-schema recovery. Open the package and run **Check for Relay Society Update**. Relay rotates from its embedded root v1 to root v2, enforces metadata expiry and persistent rollback protection, records the exact signed-role proof in its stage receipt, and has no unsigned-metadata bypass. The helper separately requires the exact `ACTIVATE vX` phrase.
+Relay v0.4.1 provides publisher-authenticated TUF checks, verified non-executing staging, user-confirmed activation, target-binary health verification, same-schema application rollback, failed-activation data restore, and guided post-use cross-schema recovery. Open the package and run **Check for Relay Society Update**. Relay rotates from its embedded root v1 to root v2, enforces metadata expiry and persistent rollback protection, records the exact signed-role proof in its stage receipt, and has no unsigned-metadata bypass. The helper separately requires the exact `ACTIVATE vX` phrase.
 
-A successful stage stores only the exact archive and an authenticated schema-3 receipt containing a self-contained TUF proof. Activation reopens that proof, verifies every exact role/version/hash and the signed manifest, copies the current package, safely extracts the target into a second immutable directory, creates and verifies a fresh backup when data is initialized, and atomically selects the target. It then runs the exact target's bounded, non-network `doctor --json` against the real data directory. If the schema is unchanged and the probe fails, Relay reselects the prior package without changing data. If a newly attempted schema change fails, v0.3.96 restores the authenticated pre-activation backup, verifies the prior package against it, then reselects that package. Either path reports `health-rolled-back` as a failed target activation.
+A successful stage stores only the exact archive and an authenticated schema-3 receipt containing a self-contained TUF proof. Activation reopens that proof, verifies every exact role/version/hash and the signed manifest, copies the current package, safely extracts the target into a second immutable directory, creates and verifies a fresh backup when data is initialized, and atomically selects the target. It then runs the exact target's bounded, non-network `doctor --json` against the real data directory. If the schema is unchanged and the probe fails, Relay reselects the prior package without changing data. If a newly attempted schema change fails, Relay restores the authenticated pre-activation backup, verifies the prior package against it, then reselects that package. Either path reports `health-rolled-back` as a failed target activation.
 
-Exact v0.3.95 users can update normally to v0.3.96 through publisher-authenticated role-8 metadata. This is the accepted schema-48 to schema-49 pair used to qualify migration and guided recovery on both active platforms.
+Exact v0.3.95 users can update normally to v0.3.96 through publisher-authenticated role-8 metadata, then stage current v0.4.1 through role 9. The v0.3.95-to-v0.3.96 pair remains the accepted schema-48 to schema-49 migration and guided-recovery qualification on both active platforms.
 
 1. Stop Relay.
 2. Run **Check for Relay Society Update** and require TUF authentication to pass.
