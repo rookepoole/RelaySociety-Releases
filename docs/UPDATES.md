@@ -2,9 +2,9 @@
 
 ## Update policy
 
-Relay Society beta activation is manual and user-confirmed. v0.3.96 uses an embedded TUF root for read-only `check-update` and verified, non-executing `stage-update`, then requires a separate exact `ACTIVATE vX` confirmation before it installs or selects a package. There is no unsigned-metadata bypass.
+Relay Society beta activation is manual and user-confirmed. v0.4.1 uses an embedded TUF root for read-only `check-update` and verified, non-executing `stage-update`, then requires a separate exact `ACTIVATE vX` confirmation before it installs or selects a package. There is no unsigned-metadata bypass.
 
-GitHub Releases is the canonical binary store. The mutable [`releases/current.json`](../releases/current.json) catalog helps humans and repository checks find the current tag. The exact v0.3.96 update target is committed at [`releases/v0.3.96-update-manifest.json`](../releases/v0.3.96-update-manifest.json) and is served through the fixed public TUF metadata/targets repository.
+GitHub Releases is the canonical binary store. The mutable [`releases/current.json`](../releases/current.json) catalog helps humans and repository checks find the current tag. The exact v0.4.1 update target is committed at [`releases/v0.4.1-update-manifest.json`](../releases/v0.4.1-update-manifest.json) and is served through the fixed public TUF metadata/targets repository.
 
 ## Before upgrading
 
@@ -20,7 +20,7 @@ The normal backup does not contain the Windows Credential Manager or Linux Secre
 
 Run the package's **Check for Relay Society Update** helper, or run `relay-society check-update`. The checker rotates from embedded root v1 to the current dual-signed root v2, verifies targets/snapshot/timestamp roles, enforces expiry, and persists trusted versions to reject rollback. The transaction restricts asset identities to the Relay Society GitHub repository, native target, immutable tag/filename, declared byte length, and SHA-256. It writes into a new no-overwrite version directory and retains an authenticated receipt.
 
-The exact public v0.3.95 Windows and Linux executables complete the real schema-48 to schema-49 transaction against v0.3.96 through online role version 8. The accepted package evidence covers publisher authentication, activation, migration, user data and OS credential custody, guided recovery, interruption/re-entry, replay, and rollback-to-newer behavior when the retained older package fails health.
+The exact public v0.3.95 Windows and Linux executables complete the real schema-48 to schema-49 transaction against v0.3.96 through online role version 8. Current v0.4.1 is a same-schema publication through online role version 9. The accepted package evidence covers publisher authentication, activation, migration, user data and OS credential custody, guided recovery, interruption/re-entry, replay, and rollback-to-newer behavior when the retained older package fails health.
 
 ## Activate the new version
 
@@ -29,7 +29,7 @@ The exact public v0.3.95 Windows and Linux executables complete the real schema-
 3. Review the staged target, then type the exact `ACTIVATE vX` phrase.
 4. Relay re-verifies the archive and every package file, retains immutable current and target directories, and creates a fresh verified backup when data is initialized.
 5. Relay atomically replaces the small `active.json` selection record and runs the exact selected binary's bounded `doctor --json` against the real data directory while update locks remain held.
-6. A healthy target is retained. If the schema is unchanged, a failed, malformed, wrong-version, noisy, or timed-out probe reselects the previous package without changing data. For a newly attempted schema change, v0.3.96 restores the authenticated pre-activation backup, verifies the prior package against the restored data, and only then reselects it. Both paths return `health-rolled-back`; helpers treat that as target failure.
+6. A healthy target is retained. If the schema is unchanged, a failed, malformed, wrong-version, noisy, or timed-out probe reselects the previous package without changing data. For a newly attempted schema change, Relay restores the authenticated pre-activation backup, verifies the prior package against the restored data, and only then reselects it. Both paths return `health-rolled-back`; helpers treat that as target failure.
 7. Run `relay-society doctor`, verify at least one existing receipt, and exercise a non-consequential governed task before relying on consequential workflows.
 
 SQLite migrations are numbered and transactional. A binary older than the current data schema refuses to open it.

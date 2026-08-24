@@ -9,6 +9,16 @@ This file records public release-channel and documentation changes. Product chan
 - Added a machine-readable current-release catalog and automated repository validation.
 - Added structured bug and feature-request templates.
 
+## v0.4.1 beta — 2026-08-24
+
+- Added owner-checked `relay://tasks/{taskId}` resources and the explicitly non-authoritative `relay.task.review` prompt to the MCP 2026-07-28 surface.
+- Added private one-second MCP resource cache hints and verified a real official-client cache hit.
+- Qualified the exact Windows package with the official TypeScript MCP 2.0 client and the exact static-Linux package with the official Python MCP 2.0 client.
+- Verified stateless round-robin traversal across two independently constructed Relay gateway backends on Linux.
+- Published the unchanged schema-49, 110-operation Windows/Linux packages through TUF online role version 9.
+
+[Release notes and downloads](https://github.com/rookepoole/RelaySociety-Releases/releases/tag/v0.4.1)
+
 ## v0.3.96 beta — 2026-08-23
 
 - Added deterministic, label-blind cultural structural analysis with support, drift, convergence, polarization, bootstrap uncertainty, and conservative schism evidence.
